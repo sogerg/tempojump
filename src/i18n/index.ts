@@ -62,7 +62,9 @@ export const i18nResources = {
 };
 
 function detectDeviceLanguage(): string {
-  const deviceCode = Localization.getLocales()[0]?.languageCode ?? DEFAULT_LANGUAGE;
+  const brut = Localization.getLocales()[0]?.languageCode ?? DEFAULT_LANGUAGE;
+  // Bokmål « nb » / nynorsk « nn » → nos textes norvégiens « no » (sinon : anglais ; vu sur Pirso le 15/11/2026).
+  const deviceCode = brut === "nb" || brut === "nn" ? "no" : brut;
   return SUPPORTED_LANGUAGE_CODES.includes(deviceCode) ? deviceCode : DEFAULT_LANGUAGE;
 }
 
