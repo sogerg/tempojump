@@ -7,7 +7,7 @@
   },
   "paywall": {
     "title": "TempoJump Pro",
-    "subtitle": "Lås op for alle funktioner: metronom, ruteplan, dagbog og mere.",
+    "subtitle": "Lås op for alle funktioner: metronom, baneskitse, dagbog og mere.",
     "weekly": "Ugentligt",
     "yearly": "Årligt",
     "perWeek": "/ uge",
@@ -211,7 +211,7 @@
   },
   "journal": {
     "title": "Logbog",
-    "subtitle": "Sammenlign dine planlagte galopspring fra banegennemgangen med dem du faktisk red (på video).",
+    "subtitle": "Hold styr på dine stævner: placering, fornemmelse, video og hvad der kan forbedres.",
     "nameLabel": "Klasse / Stævne",
     "notesLabel": "Noter fra ridtet",
     "recordVideo": "Optag video",

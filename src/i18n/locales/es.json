@@ -7,7 +7,7 @@
   },
   "paywall": {
     "title": "TempoJump Pro",
-    "subtitle": "Desbloquea todas las funciones: metrónomo, plan de recorrido, diario y más.",
+    "subtitle": "Desbloquea todas las funciones: metrónomo, croquis del recorrido, diario y más.",
     "weekly": "Semanal",
     "yearly": "Anual",
     "perWeek": "/ semana",
@@ -213,7 +213,7 @@
   },
   "journal": {
     "title": "Diario",
-    "subtitle": "Compara tus trancos reconocidos y dados con el vídeo de tu recorrido.",
+    "subtitle": "Lleva un registro de tus concursos: clasificación, sensaciones, vídeo y qué mejorar.",
     "nameLabel": "Prueba / Concurso",
     "notesLabel": "Notas del recorrido",
     "recordVideo": "Grabar",

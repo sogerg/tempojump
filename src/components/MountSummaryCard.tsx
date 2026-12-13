@@ -4,6 +4,7 @@ import { LinearGradient } from 'expo-linear-gradient';
 import { useNavigation } from '@react-navigation/native';
 import { useTranslation } from 'react-i18next';
 import { useHorses } from '../context/HorseContext';
+import { avecDeuxPoints } from '../lib/ponctuation';
 import { useSettings } from '../context/SettingsContext';
 import { GOLD_ICON_GRADIENT } from '../constants/colors';
 
@@ -23,7 +24,7 @@ export function MountSummaryCard() {
           </Text>
           {selectedHorse ? (
             <Text style={[styles.meta, { color: colors.textMuted }]}>
-              {t('mounts.withersHeightLabel')} : {selectedHorse.withersHeight} cm
+              {avecDeuxPoints(t('mounts.withersHeightLabel'))}{selectedHorse.withersHeight}{'\u00A0'}cm
             </Text>
           ) : null}
         </View>

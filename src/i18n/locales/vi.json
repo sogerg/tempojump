@@ -7,7 +7,7 @@
   },
   "paywall": {
     "title": "TempoJump Pro",
-    "subtitle": "Mở khóa mọi tính năng: máy đếm nhịp, kế hoạch chặng đường, nhật ký và hơn thế nữa.",
+    "subtitle": "Mở khóa mọi tính năng: máy đếm nhịp, sơ đồ lộ trình, nhật ký và hơn thế nữa.",
     "weekly": "Hàng tuần",
     "yearly": "Hàng năm",
     "perWeek": "/ tuần",
@@ -210,7 +210,7 @@
   },
   "journal": {
     "title": "Nhật ký đường nhảy",
-    "subtitle": "Đối chiếu số sải phi dự kiến khi khảo sát và sải thực tế khi thi đấu qua video ghi hình.",
+    "subtitle": "Ghi lại các cuộc thi của bạn: thứ hạng, cảm nhận, video và điều cần cải thiện.",
     "nameLabel": "Hạng đấu / Tên giải đấu",
     "notesLabel": "Ghi chú/Phân tích bài thi",
     "recordVideo": "Quay video",

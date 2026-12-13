@@ -6,6 +6,7 @@ import { NumberField } from '../components/NumberField';
 import { IntroCard } from '../components/IntroCard';
 import { ScreenWatermark } from '../components/ScreenWatermark';
 import { useHorses } from '../context/HorseContext';
+import { avecDeuxPoints } from '../lib/ponctuation';
 import { useSettings } from '../context/SettingsContext';
 import { DEFAULT_WITHERS_HEIGHT } from '../constants/horseDefaults';
 
@@ -54,7 +55,7 @@ export function HorsesScreen() {
             <TouchableOpacity style={styles.horseInfo} onPress={() => selectHorse(horse.id)}>
               <Text style={[styles.horseName, { color: colors.text }]}>{horse.name}</Text>
               <Text style={[styles.horseMeta, { color: colors.textMuted }]}>
-                {t('mounts.withersHeightLabel')} : {horse.withersHeight} cm
+                {avecDeuxPoints(t('mounts.withersHeightLabel'))}{horse.withersHeight}{'\u00A0'}cm
               </Text>
             </TouchableOpacity>
             <TouchableOpacity onPress={() => handleRemoveHorse(horse.id, horse.name)}>

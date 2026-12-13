@@ -7,7 +7,7 @@
   },
   "paywall": {
     "title": "TempoJump Pro",
-    "subtitle": "解锁全部功能：节拍器、路线规划、日志等更多内容。",
+    "subtitle": "解锁全部功能：节拍器、路线图、日志等更多内容。",
     "weekly": "每周",
     "yearly": "每年",
     "perWeek": "/ 周",
@@ -210,7 +210,7 @@
   },
   "journal": {
     "title": "日志",
-    "subtitle": "结合比赛录像，复盘计划步数与实际骑行步数。",
+    "subtitle": "记录你的每场比赛：名次、感受、视频和改进之处。",
     "nameLabel": "级别 / 比赛名称",
     "notesLabel": "路线复盘",
     "recordVideo": "录制",

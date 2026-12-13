@@ -44,7 +44,7 @@ export function TrialBanner({ onPress }: { onPress: () => void }) {
         <Text style={[styles.text, { color: encre }]}>{t('trial.banner', { count: daysLeft })}</Text>
         {offre ? (
           <Text style={[styles.text, styles.offre, { color: urgent ? ENCRE_SUR_OR : colors.text }]}>
-            TempoJump Pro : {isoler(remiseLisible(offre.remise, i18n.language))} {t('paywall.firstYear')}
+            TempoJump Pro · {isoler(remiseLisible(offre.remise, i18n.language))} {t('paywall.firstYear')}
           </Text>
         ) : null}
       </View>

@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Alert, StyleSheet, Switch, Text, TouchableOpacity, View } from 'react-native';
+import { Alert, StyleSheet, Switch, Text, TouchableOpacity, View, Platform } from 'react-native';
 import { Defilement } from '../../components/Defilement';
 import { useTranslation } from 'react-i18next';
 import { useNavigation, useRoute } from '@react-navigation/native';
@@ -236,7 +236,7 @@ export function RecoWalkScreen() {
         {podo.etat === 'actif' ? (
           <View style={styles.manuelRow}>
             <Text style={{ color: colors.text, fontSize: 15, flex: 1 }}>{t('reco.manualMode')}</Text>
-            <Switch value={manuelChoisi} onValueChange={setManuelChoisi} />
+            <Switch value={manuelChoisi} onValueChange={setManuelChoisi} trackColor={{ true: colors.primary, false: colors.border }} thumbColor={Platform.OS === 'android' ? colors.surface : undefined} />
           </View>
         ) : null}
 

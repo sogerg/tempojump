@@ -6,6 +6,7 @@ import { useTranslation } from 'react-i18next';
 import * as ImagePicker from 'expo-image-picker';
 import * as Sharing from 'expo-sharing';
 import { useVideoPlayer, VideoView } from 'expo-video';
+import { avecDeuxPoints } from '../lib/ponctuation';
 import { useSettings } from '../context/SettingsContext';
 import { copyToPersistentStorage, loadJournalEntries, saveJournalEntries } from '../lib/storage';
 import { remuxToFastStart } from '../lib/mp4Faststart';
@@ -177,18 +178,18 @@ export function JournalScreen() {
 
           {entry.ranking ? (
             <Text style={{ color: colors.primary, fontWeight: '600', marginTop: 4 }}>
-              {t('journal.rankingLabel')} : {entry.ranking}
+              {avecDeuxPoints(t('journal.rankingLabel'))}{entry.ranking}
             </Text>
           ) : null}
           {entry.feeling ? (
             <Text style={{ color: colors.text, marginTop: 4 }}>
-              <Text style={{ fontWeight: '600' }}>{t('journal.feelingLabel')} : </Text>
+              <Text style={{ fontWeight: '600' }}>{avecDeuxPoints(t('journal.feelingLabel'))}</Text>
               {entry.feeling}
             </Text>
           ) : null}
           {entry.improvement ? (
             <Text style={{ color: colors.text, marginTop: 4 }}>
-              <Text style={{ fontWeight: '600' }}>{t('journal.improvementLabel')} : </Text>
+              <Text style={{ fontWeight: '600' }}>{avecDeuxPoints(t('journal.improvementLabel'))}</Text>
               {entry.improvement}
             </Text>
           ) : null}

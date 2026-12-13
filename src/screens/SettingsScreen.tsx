@@ -57,7 +57,7 @@ export function SettingsScreen() {
           <Text style={[styles.sectionLabel, { color: colors.textMuted, marginBottom: 0 }]}>
             {t('settings.darkMode')}
           </Text>
-          <Switch value={isDarkMode} onValueChange={setIsDarkMode} />
+          <Switch value={isDarkMode} onValueChange={setIsDarkMode} trackColor={{ true: colors.primary, false: colors.border }} thumbColor={Platform.OS === 'android' ? colors.surface : undefined} />
         </View>
 
         <View style={[styles.separator, { backgroundColor: colors.border }]} />

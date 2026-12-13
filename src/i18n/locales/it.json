@@ -7,7 +7,7 @@
   },
   "paywall": {
     "title": "TempoJump Pro",
-    "subtitle": "Sblocca tutte le funzionalità: metronomo, piano del percorso, diario e altro ancora.",
+    "subtitle": "Sblocca tutte le funzionalità: metronomo, grafico del percorso, diario e altro ancora.",
     "weekly": "Settimanale",
     "yearly": "Annuale",
     "perWeek": "/ settimana",
@@ -213,7 +213,7 @@
   },
   "journal": {
     "title": "Diario",
-    "subtitle": "Confronta i tempi di galoppo previsti e reali, con il video del tuo percorso.",
+    "subtitle": "Tieni traccia delle tue gare: classifica, sensazioni, video e cosa migliorare.",
     "nameLabel": "Categoria / Concorso",
     "notesLabel": "Note percorso",
     "recordVideo": "Filma",

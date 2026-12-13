@@ -7,7 +7,7 @@
   },
   "paywall": {
     "title": "TempoJump Pro",
-    "subtitle": "Schalte alle Funktionen frei: Metronom, Streckenplan, Journal und mehr.",
+    "subtitle": "Schalte alle Funktionen frei: Metronom, Parcoursplan, Tagebuch und mehr.",
     "weekly": "Wöchentlich",
     "yearly": "Jährlich",
     "perWeek": "/ Woche",
@@ -211,7 +211,7 @@
   },
   "journal": {
     "title": "Logbuch",
-    "subtitle": "Vergleiche geplante und tatsächliche Galoppsprünge mit dem Video deines Parcours.",
+    "subtitle": "Halte deine Turniere fest: Platzierung, Gefühl, Video und was du verbessern willst.",
     "nameLabel": "Name des Turniers",
     "notesLabel": "Notizen",
     "recordVideo": "Aufnehmen",

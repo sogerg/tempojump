@@ -7,7 +7,7 @@
   },
   "paywall": {
     "title": "TempoJump Pro",
-    "subtitle": "Lås upp alla funktioner: metronom, ruttplan, dagbok och mer.",
+    "subtitle": "Lås upp alla funktioner: metronom, banskiss, dagbok och mer.",
     "weekly": "Veckovis",
     "yearly": "Årsvis",
     "perWeek": "/ vecka",
@@ -211,7 +211,7 @@
   },
   "journal": {
     "title": "Loggbok",
-    "subtitle": "Jämför dina planerade galoppsprång med hur du faktiskt red (filmad runda).",
+    "subtitle": "Håll koll på dina tävlingar: placering, känsla, video och vad som kan förbättras.",
     "nameLabel": "Klass / Tävling",
     "notesLabel": "Anteckningar från ritten",
     "recordVideo": "Filma",

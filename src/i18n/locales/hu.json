@@ -7,7 +7,7 @@
   },
   "paywall": {
     "title": "TempoJump Pro",
-    "subtitle": "Oldj fel minden funkciót: metronóm, pályaterv, napló és még sok más.",
+    "subtitle": "Oldj fel minden funkciót: metronóm, pályarajz, napló és még sok más.",
     "weekly": "Heti",
     "yearly": "Éves",
     "perWeek": "/ hét",
@@ -211,7 +211,7 @@
   },
   "journal": {
     "title": "Versenynapló",
-    "subtitle": "Hasonlítsd össze a pályabejáráson tervezett és a ténylegesen lovagolt vágtaugrásokat a futásod videójával.",
+    "subtitle": "Vezesd a versenyeidet: helyezés, benyomások, videó és mit kell javítani.",
     "nameLabel": "Versenyszám / Verseny neve",
     "notesLabel": "Jegyzetek a pályáról",
     "recordVideo": "Felvétel",

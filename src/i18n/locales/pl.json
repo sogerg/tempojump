@@ -7,7 +7,7 @@
   },
   "paywall": {
     "title": "TempoJump Pro",
-    "subtitle": "Odblokuj wszystkie funkcje: metronom, plan trasy, dziennik i więcej.",
+    "subtitle": "Odblokuj wszystkie funkcje: metronom, plan parkuru, dziennik i więcej.",
     "weekly": "Tygodniowo",
     "yearly": "Rocznie",
     "perWeek": "/ tydzień",
@@ -215,7 +215,7 @@
   },
   "journal": {
     "title": "Dziennik startów",
-    "subtitle": "Porównaj przewidywane i rzeczywiste cwały, wraz z filmem z przejazdu.",
+    "subtitle": "Prowadź zapis swoich zawodów: miejsce, odczucia, wideo i co poprawić.",
     "nameLabel": "Konkurs / Zawody",
     "notesLabel": "Notatki z parkuru",
     "recordVideo": "Nagraj",

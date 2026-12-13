@@ -7,7 +7,7 @@
   },
   "paywall": {
     "title": "TempoJump Pro",
-    "subtitle": "Odemkněte všechny funkce: metronom, plán trasy, deník a další.",
+    "subtitle": "Odemkněte všechny funkce: metronom, plánek parkuru, deník a další.",
     "weekly": "Týdně",
     "yearly": "Ročně",
     "perWeek": "/ týden",
@@ -215,7 +215,7 @@
   },
   "journal": {
     "title": "Deník parkurů",
-    "subtitle": "Porovnej cvalové skoky z prohlídky s reálnou jízdou podle videa.",
+    "subtitle": "Veď si záznamy o závodech: umístění, pocity, video a co zlepšit.",
     "nameLabel": "Soutěž / Název závodu",
     "notesLabel": "Hodnocení parkuru",
     "recordVideo": "Natočit",

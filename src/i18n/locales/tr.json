@@ -7,7 +7,7 @@
   },
   "paywall": {
     "title": "TempoJump Pro",
-    "subtitle": "Tüm özelliklerin kilidini aç: metronom, parkur planı, günlük ve daha fazlası.",
+    "subtitle": "Tüm özelliklerin kilidini aç: metronom, parkur krokisi, günlük ve daha fazlası.",
     "weekly": "Haftalık",
     "yearly": "Yıllık",
     "perWeek": "/ hafta",
@@ -211,7 +211,7 @@
   },
   "journal": {
     "title": "Parkur Günlüğü",
-    "subtitle": "Müsabaka videonu izleyerek, parkurda atılan fulelerle yürüyüşte planladığın fuleleri kıyasla.",
+    "subtitle": "Yarışmalarının kaydını tut: sıralama, hisler, video ve geliştirilecek noktalar.",
     "nameLabel": "Müsabaka / Yarışma Adı",
     "notesLabel": "Parkur Analizi / Notlar",
     "recordVideo": "Videoya Kaydet",
