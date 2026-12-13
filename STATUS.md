@@ -1,6 +1,19 @@
 # Statut TempoJump
 
-## 13/12/2026 — ASO de la prochaine version (1.1.1) : préparé, RIEN d'envoyé à Apple
+## 14/12/2026 — 1.1.1 build 22 SOUMISE (branche `v1.1.1`, soumission c6049f1d)
+
+- **Fiche** : ASO des 29 locales envoyé (« calcul » en fr-FR) ; captures ajoutées en en-GB, en-AU, es-MX et fr-CA,
+  absentes depuis la 1.1.0 (Apple y montrait les captures françaises, langue principale).
+- **Promo annuelle** : 175 offres d'introduction « première année payée d'avance » du 01/01 au 31/03/2027
+  (`docs/scripts/asc-promo-annuel.js`), affichées par le paywall et le bandeau. Texte promotionnel à poser le 01/01
+  et à retirer le 01/04 (`doc/store_listings/promo-hiver-2027.json`, rappels posés).
+- **App** : clavier (touche OK, champs visibles, éditeur de plan compris), PDF iPhone (couleurs, marges),
+  contrastes des boutons et onglets, en-têtes unifiés, texte du journal exact dans les 25 langues, deux-points par
+  langue, chiffres et unités en arabe. Tour émulateur fait : clair, sombre, impérial, allemand, arabe ; 187 tests.
+- **Non vu sur iPhone** : barre « OK » du clavier, PDF, achat réel avec l'offre (n'existe qu'à partir du 01/01).
+- **À la validation** : fusionner `v1.1.1` dans `master`, tag v1.1.1. Version suivante : fiche pt-BR séparée.
+
+## 13/12/2026 — ASO de la prochaine version (1.1.1) : préparation (envoyée le 14/12)
 Constat de l'utilisateur : « calcul foulées cheval » ne trouve pas l'app. Vérifié sur la recherche App Store web (`docs/scripts/rang-recherche-app-store.js`).
 - **Cause** : « calcul » n'était dans aucun champ indexé FR (nom, sous-titre, mots-clés) et « foulées », « cheval » étaient répétés dans les mots-clés. La description n'est pas indexée. Même défaut dans la plupart des langues.
 - Rangs FR avant : foulées de cheval 1, foulées cheval 1, calcul foulées 1 (web ; absent sur le téléphone de l'utilisateur), distance cheval 1, plan parcours cheval 1, contrat de foulées 1 ; ABSENTE : calcul foulées cheval, calcul cheval, parcours cso, reconnaissance cso, cso cheval, saut obstacle cheval, distance obstacles cheval.
