@@ -21,6 +21,8 @@
     "retry": "Försök igen",
     "privacyPolicy": "Integritetspolicy",
     "termsOfUse": "Användarvillkor",
+    "firstYear": "första året",
+    "thenPrice": "därefter {{price}} per år",
     "trialEnded": "Din gratismånad är slut",
     "trialDays_one": "{{count}} dags gratis provperiod",
     "trialDays_other": "{{count}} dagars gratis provperiod"

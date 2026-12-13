@@ -21,6 +21,8 @@
     "retry": "إعادة المحاولة",
     "privacyPolicy": "سياسة الخصوصية",
     "termsOfUse": "شروط الاستخدام",
+    "firstYear": "للسنة الأولى",
+    "thenPrice": "ثم {{price}} سنويًا",
     "trialEnded": "انتهى شهرك المجاني",
     "trialDays_zero": "تجربة مجانية بلا أيام",
     "trialDays_one": "تجربة مجانية ليوم واحد",

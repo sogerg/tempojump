@@ -21,6 +21,8 @@
     "retry": "Reîncearcă",
     "privacyPolicy": "Politica de confidențialitate",
     "termsOfUse": "Termeni de utilizare",
+    "firstYear": "în primul an",
+    "thenPrice": "apoi {{price}} pe an",
     "trialEnded": "Luna ta gratuită s-a încheiat",
     "trialDays_one": "Probă gratuită de {{count}} zi",
     "trialDays_few": "Probă gratuită de {{count}} zile",

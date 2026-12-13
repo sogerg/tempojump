@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { FlatList, Linking, Modal, Platform, Pressable, ScrollView, StyleSheet, Switch, Text, TouchableOpacity, View } from 'react-native';
+import { FlatList, Linking, Modal, Platform, Pressable, StyleSheet, Switch, Text, TouchableOpacity, View } from 'react-native';
+import { Defilement } from '../components/Defilement';
 import { useTranslation } from 'react-i18next';
 import { useNavigation } from '@react-navigation/native';
 import { ChevronRight } from 'lucide-react-native';
@@ -51,7 +52,7 @@ export function SettingsScreen() {
         </TouchableOpacity>
       </View>
 
-      <ScrollView contentContainerStyle={styles.content}>
+      <Defilement contentContainerStyle={styles.content}>
         <View style={styles.darkModeRow}>
           <Text style={[styles.sectionLabel, { color: colors.textMuted, marginBottom: 0 }]}>
             {t('settings.darkMode')}
@@ -175,7 +176,7 @@ export function SettingsScreen() {
             </TouchableOpacity>
           </>
         ) : null}
-      </ScrollView>
+      </Defilement>
 
       <Modal
         visible={isLanguageMenuOpen}

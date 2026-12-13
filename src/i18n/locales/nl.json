@@ -21,6 +21,8 @@
     "retry": "Opnieuw proberen",
     "privacyPolicy": "Privacybeleid",
     "termsOfUse": "Gebruiksvoorwaarden",
+    "firstYear": "het eerste jaar",
+    "thenPrice": "daarna {{price}} per jaar",
     "trialEnded": "Je gratis maand is voorbij",
     "trialDays_one": "{{count}} dag gratis proberen",
     "trialDays_other": "{{count}} dagen gratis proberen"

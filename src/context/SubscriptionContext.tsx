@@ -1,12 +1,14 @@
 import React, { createContext, useContext, useEffect, useState } from 'react';
 import { Platform } from 'react-native';
-import Purchases, { CustomerInfo, PurchasesOffering } from 'react-native-purchases';
+import Purchases, { CustomerInfo, INTRO_ELIGIBILITY_STATUS, PurchasesOffering } from 'react-native-purchases';
 import { PRO_ENTITLEMENT_ID, REVENUECAT_API_KEYS } from '../constants/revenuecat';
 
 interface SubscriptionContextValue {
   isPro: boolean;
   isLoading: boolean;
   offering: PurchasesOffering | null;
+  /** Vrai si ce compte a droit à l'offre de la première année en cours. */
+  introEligible: boolean;
   purchasePackage: (packageId: string) => Promise<void>;
   restorePurchases: () => Promise<boolean>;
   refreshOfferings: () => void;
@@ -22,10 +24,30 @@ export function SubscriptionProvider({ children }: { children: React.ReactNode }
   const [hasEntitlement, setHasEntitlement] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
   const [offering, setOffering] = useState<PurchasesOffering | null>(null);
+  const [introEligible, setIntroEligible] = useState(false);
+
+  // Une offre d'introduction ne sert qu'une fois par compte : on ne montre son prix que si Apple
+  // confirme le droit. Dans le doute (inconnu, erreur), le prix normal — jamais une promesse fausse.
+  const verifierOffreIntro = async (courante: PurchasesOffering | null) => {
+    const produits = courante?.availablePackages.filter((p) => p.product.introPrice).map((p) => p.product.identifier) ?? [];
+    if (produits.length === 0) return setIntroEligible(false);
+    if (Platform.OS !== 'ios') return setIntroEligible(true); // Google ne renvoie que les offres permises
+    try {
+      const droits = await Purchases.checkTrialOrIntroductoryPriceEligibility(produits);
+      setIntroEligible(
+        produits.every((id) => droits[id]?.status === INTRO_ELIGIBILITY_STATUS.INTRO_ELIGIBILITY_STATUS_ELIGIBLE),
+      );
+    } catch {
+      setIntroEligible(false);
+    }
+  };
 
   const fetchOfferings = () => {
     Purchases.getOfferings()
-      .then((offerings) => setOffering(offerings.current))
+      .then((offerings) => {
+        setOffering(offerings.current);
+        return verifierOffreIntro(offerings.current);
+      })
       .catch(() => setOffering(null));
   };
 
@@ -83,6 +105,7 @@ export function SubscriptionProvider({ children }: { children: React.ReactNode }
     isPro: hasEntitlement,
     isLoading,
     offering,
+    introEligible,
     purchasePackage,
     restorePurchases,
     refreshOfferings: fetchOfferings,

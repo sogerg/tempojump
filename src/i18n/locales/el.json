@@ -21,6 +21,8 @@
     "retry": "Επανάληψη",
     "privacyPolicy": "Πολιτική απορρήτου",
     "termsOfUse": "Όροι χρήσης",
+    "firstYear": "για τον πρώτο χρόνο",
+    "thenPrice": "μετά {{price}} τον χρόνο",
     "trialEnded": "Ο δωρεάν μήνας σου τελείωσε",
     "trialDays_one": "Δωρεάν δοκιμή {{count}} ημέρας",
     "trialDays_other": "Δωρεάν δοκιμή {{count}} ημερών"

@@ -1,5 +1,6 @@
 import React, { useMemo, useState } from 'react';
-import { ScrollView, StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, Text, View } from 'react-native';
+import { Defilement } from '../components/Defilement';
 import { useTranslation } from 'react-i18next';
 import { NumberField } from '../components/NumberField';
 import { ResultCard } from '../components/ResultCard';
@@ -46,7 +47,7 @@ export function ExercisesScreen() {
   return (
     <View style={{ flex: 1, backgroundColor: colors.background }}>
       <ScreenWatermark />
-      <ScrollView contentContainerStyle={styles.content}>
+      <Defilement contentContainerStyle={styles.content}>
       <IntroCard title={t('exercises.title')} subtitle={t('exercises.subtitle')} />
 
       <Text style={[styles.sectionLabel, { color: colors.textMuted }]}>{t('horsePicker.label')}</Text>
@@ -68,7 +69,7 @@ export function ExercisesScreen() {
           {selectedHorse ? t('combination.hintNoHeight') : t('combination.hintNoMount')}
         </Text>
       )}
-      </ScrollView>
+      </Defilement>
     </View>
   );
 }

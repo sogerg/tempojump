@@ -1,12 +1,17 @@
 import React, { useState } from 'react';
-import { ActivityIndicator, Alert, Linking, Platform, ScrollView, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
+import { ActivityIndicator, Alert, Linking, Platform, Image, ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { X } from 'lucide-react-native';
 import { PACKAGE_TYPE, PurchasesPackage } from 'react-native-purchases';
 import { useSubscription } from '../context/SubscriptionContext';
 import { useSettings } from '../context/SettingsContext';
 import { FONTS } from '../constants/typography';
 import { PRIVACY_POLICY_URL, TERMS_OF_USE_URL } from '../constants/revenuecat';
+import { useTrial } from '../context/TrialContext';
 import { freeTrialDays } from '../lib/storeTrial';
+import { offreIntro, remiseLisible } from '../lib/offreIntro';
+import { isoler } from '../lib/bidi';
 
 function packageLabel(pkg: PurchasesPackage, t: (key: string) => string): { title: string; period: string } {
   if (pkg.packageType === PACKAGE_TYPE.ANNUAL) {
@@ -15,10 +20,13 @@ function packageLabel(pkg: PurchasesPackage, t: (key: string) => string): { titl
   return { title: t('paywall.weekly'), period: t('paywall.perWeek') };
 }
 
-export function PaywallScreen() {
-  const { t } = useTranslation();
+/** `onClose` : ouvert par l'utilisateur pendant le mois gratuit. Sans lui, le mois est fini et l'écran bloque. */
+export function PaywallScreen({ onClose }: { onClose?: () => void }) {
+  const { t, i18n } = useTranslation();
+  const insets = useSafeAreaInsets();
+  const { daysLeft } = useTrial();
   const { colors } = useSettings();
-  const { offering, purchasePackage, restorePurchases, refreshOfferings } = useSubscription();
+  const { offering, introEligible, purchasePackage, restorePurchases, refreshOfferings } = useSubscription();
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [isPurchasing, setIsPurchasing] = useState(false);
   const [isRestoring, setIsRestoring] = useState(false);
@@ -30,7 +38,7 @@ export function PaywallScreen() {
   // n'apparaît qu'après le mois gratuit géré par l'app : on le dit. Sur Android, l'essai est celui
   // de Google Play, lu dans les données ; s'il n'y en a pas, pas de badge — jamais un texte figé.
   const storeTrialDays = freeTrialDays(packages.find((p) => p.identifier === activeId)?.product);
-  const badge = storeTrialDays > 0 ? t('paywall.trialDays', { count: storeTrialDays }) : Platform.OS === 'ios' ? t('paywall.trialEnded') : null;
+  const badge = storeTrialDays > 0 ? t('paywall.trialDays', { count: storeTrialDays }) : onClose ? t('trial.banner', { count: daysLeft }) : Platform.OS === 'ios' ? t('paywall.trialEnded') : null;
 
   const handleSubscribe = async () => {
     if (!activeId) return;
@@ -62,13 +70,25 @@ export function PaywallScreen() {
 
   return (
     <View style={[styles.container, { backgroundColor: colors.background }]}>
-      <ScrollView contentContainerStyle={styles.content}>
+      {onClose ? (
+        <TouchableOpacity
+          style={[styles.fermer, { top: insets.top + 10, backgroundColor: colors.segmentBackground }]}
+          onPress={onClose}
+          accessibilityRole="button"
+          accessibilityLabel={t('common.close')}
+          hitSlop={10}
+        >
+          <X size={20} color={colors.text} />
+        </TouchableOpacity>
+      ) : null}
+      <ScrollView contentContainerStyle={[styles.content, { paddingTop: insets.top + 36, paddingBottom: insets.bottom + 32 }]}>
+        <Image source={require('../../assets/horse-head-icon.png')} style={styles.embleme} resizeMode="contain" />
         <Text style={[styles.title, { color: colors.text, fontFamily: FONTS.heading }]}>{t('paywall.title')}</Text>
         <Text style={[styles.subtitle, { color: colors.textMuted }]}>{t('paywall.subtitle')}</Text>
 
         {badge ? (
           <View style={[styles.badge, { backgroundColor: colors.card, borderColor: colors.cardBorder }]}>
-            <Text style={[styles.badgeText, { color: colors.accentGold }]}>{badge}</Text>
+            <Text style={[styles.badgeText, { color: colors.iconGoldActive }]}>{badge}</Text>
           </View>
         ) : null}
 
@@ -85,6 +105,7 @@ export function PaywallScreen() {
         {packages.map((pkg) => {
           const { title, period } = packageLabel(pkg, t);
           const isSelected = pkg.identifier === activeId;
+          const offre = offreIntro(pkg.product, introEligible);
           return (
             <TouchableOpacity
               key={pkg.identifier}
@@ -95,11 +116,21 @@ export function PaywallScreen() {
               ]}
               onPress={() => setSelectedId(pkg.identifier)}
             >
-              <Text style={[styles.packageTitle, { color: colors.text }]}>{title}</Text>
+              <View style={styles.packageHead}>
+                <Text style={[styles.packageTitle, { color: colors.text }]}>{title}</Text>
+                {offre ? (
+                  <View style={[styles.remise, { backgroundColor: colors.iconGoldActive }]}>
+                    <Text style={[styles.remiseText, { color: colors.background }]}>{isoler(remiseLisible(offre.remise, i18n.language))}</Text>
+                  </View>
+                ) : null}
+              </View>
               <Text style={[styles.packagePrice, { color: colors.text }]}>
-                {pkg.product.priceString}
-                <Text style={{ color: colors.textMuted, fontSize: 14 }}>{period}</Text>
+                {isoler(offre ? offre.prix : pkg.product.priceString)}
+                <Text style={{ color: colors.textMuted, fontSize: 14 }}> {offre ? t('paywall.firstYear') : period}</Text>
               </Text>
+              {offre ? (
+                <Text style={[styles.ensuite, { color: colors.text }]}>{t('paywall.thenPrice', { price: isoler(offre.prixEnsuite) })}</Text>
+              ) : null}
             </TouchableOpacity>
           );
         })}
@@ -146,10 +177,23 @@ const styles = StyleSheet.create({
   },
   content: {
     padding: 24,
-    paddingTop: 80,
-    paddingBottom: 40,
     alignItems: 'center',
   },
+  fermer: {
+    position: 'absolute',
+    end: 16,
+    zIndex: 1,
+    width: 36,
+    height: 36,
+    borderRadius: 18,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  embleme: { width: 84, height: 84, marginBottom: 10 },
+  packageHead: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: 6, gap: 10 },
+  remise: { borderRadius: 10, paddingVertical: 3, paddingHorizontal: 9 },
+  remiseText: { fontSize: 13, fontWeight: '700' },
+  ensuite: { fontSize: 15, marginTop: 4 },
   title: {
     fontSize: 30,
     textAlign: 'center',
@@ -200,7 +244,7 @@ const styles = StyleSheet.create({
   packageTitle: {
     fontSize: 16,
     fontWeight: '700',
-    marginBottom: 6,
+    flexShrink: 1,
   },
   packagePrice: {
     fontSize: 20,

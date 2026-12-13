@@ -14,6 +14,10 @@ export interface ThemeColors {
   placeholder: string;
   accentGold: string;
   iconGoldActive: string;
+  /** Icône posée sur un fond `primary` (bouton vert) : l'or foncé y était illisible (13/12). */
+  iconOnPrimary: string;
+  /** Libellé d'un onglet inactif : or assombri, lisible sur la barre crème. */
+  ongletInactif: string;
   introGradientStart: string;
   introGradientEnd: string;
   terrainPastelPlat: string;
@@ -35,13 +39,15 @@ export const lightColors: ThemeColors = {
   text: '#3B2A20',
   textMuted: '#8A6F5C',
   border: '#DEC6A6',
-  primary: '#8FA377',
+  primary: '#6F8359',
   primaryText: '#FFFFFF',
   segmentBackground: '#EDE0D0',
   danger: '#B5675A',
   placeholder: '#B69C86',
   accentGold: '#C9A24B',
   iconGoldActive: '#6B4F24',
+  iconOnPrimary: '#FBEFC9',
+  ongletInactif: '#94742F',
   introGradientStart: '#F3D9CE',
   introGradientEnd: '#E1B7A9',
   terrainPastelPlat: '#DCE8E6',
@@ -71,6 +77,8 @@ export const darkColors: ThemeColors = {
   placeholder: '#8A7460',
   accentGold: '#D4AF6A',
   iconGoldActive: '#F5DFA0',
+  iconOnPrimary: '#0D1A12',
+  ongletInactif: '#D4AF6A',
   introGradientStart: '#4A342E',
   introGradientEnd: '#37241F',
   terrainPastelPlat: '#31413F',

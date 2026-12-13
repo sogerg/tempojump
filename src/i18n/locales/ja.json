@@ -21,6 +21,8 @@
     "retry": "再試行",
     "privacyPolicy": "プライバシーポリシー",
     "termsOfUse": "利用規約",
+    "firstYear": "初年度",
+    "thenPrice": "2年目以降は年額 {{price}}",
     "trialEnded": "無料の1か月が終了しました",
     "trialDays_other": "{{count}}日間無料トライアル"
   },

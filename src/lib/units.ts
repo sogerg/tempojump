@@ -66,15 +66,15 @@ export function inputUnitSuffix(unitSystem: UnitSystem): string {
 /** Formate une longueur en mètres pour l'affichage, dans le système d'unités choisi. */
 export function formatLength(meters: number, unitSystem: UnitSystem): string {
   if (unitSystem === 'metric') {
-    if (Math.abs(meters) < 1) return `${formatNumber(meters * 100, 0)} cm`;
-    return `${formatNumber(meters, 2)} m`;
+    if (Math.abs(meters) < 1) return `${formatNumber(meters * 100, 0)}\u00A0cm`;
+    return `${formatNumber(meters, 2)}\u00A0m`;
   }
 
   const totalInches = meters * INCHES_PER_METER;
   const feet = Math.trunc(totalInches / 12);
   const inches = Math.abs(totalInches - feet * 12);
-  if (feet === 0) return `${formatNumber(totalInches, 1)} in`;
-  return `${feet} ft ${formatNumber(inches, 1)} in`;
+  if (feet === 0) return `${formatNumber(totalInches, 1)}\u00A0in`;
+  return `${feet}\u00A0ft\u00A0${formatNumber(inches, 1)}\u00A0in`;
 }
 
 const YARDS_PER_METER = 1.0936133;
@@ -96,7 +96,7 @@ export function speedUnitSuffix(unitSystem: UnitSystem): string {
 /** Formate une vitesse (m/min) pour affichage, arrondie à l'entier, avec son unité. */
 export function formatSpeed(metersPerMinute: number, unitSystem: UnitSystem): string {
   const value = Math.round(speedFromMetersPerMinute(metersPerMinute, unitSystem));
-  return `${value} ${speedUnitSuffix(unitSystem)}`;
+  return `${value}\u00A0${speedUnitSuffix(unitSystem)}`;
 }
 
 const CHIFFRES_ARABES_INDIENS = '٠١٢٣٤٥٦٧٨٩';

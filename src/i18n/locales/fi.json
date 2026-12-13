@@ -21,6 +21,8 @@
     "retry": "Yritä uudelleen",
     "privacyPolicy": "Tietosuojakäytäntö",
     "termsOfUse": "Käyttöehdot",
+    "firstYear": "ensimmäinen vuosi",
+    "thenPrice": "sen jälkeen {{price}} vuodessa",
     "trialEnded": "Ilmainen kuukautesi on päättynyt",
     "trialDays_one": "{{count}} päivän ilmainen kokeilu",
     "trialDays_other": "{{count}} päivän ilmainen kokeilu"

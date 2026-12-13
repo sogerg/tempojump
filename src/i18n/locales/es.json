@@ -21,6 +21,8 @@
     "retry": "Reintentar",
     "privacyPolicy": "Política de privacidad",
     "termsOfUse": "Términos de uso",
+    "firstYear": "el primer año",
+    "thenPrice": "después {{price}} al año",
     "trialEnded": "Tu mes gratuito ha terminado",
     "trialDays_one": "Prueba gratuita de {{count}} día",
     "trialDays_many": "Prueba gratuita de {{count}} días",

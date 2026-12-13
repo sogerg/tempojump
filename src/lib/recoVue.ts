@@ -140,7 +140,9 @@ export function htmlReco(params: {
 <head><meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <style>
-  body { font-family: -apple-system, Roboto, "Noto Sans", sans-serif; color: #3B2A20; margin: 28px; }
+  @page { margin: 30px 28px; }
+  html, body, * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { font-family: -apple-system, Roboto, "Noto Sans", sans-serif; color: #3B2A20; margin: 0; }
   h1 { font-size: 22px; margin: 0 0 12px; }
   .infos { display: flex; flex-wrap: wrap; gap: 6px 22px; font-size: 13px; margin-bottom: 16px; }
   .k { color: #8A6F5C; }

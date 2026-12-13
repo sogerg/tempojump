@@ -3,6 +3,7 @@ import { DarkTheme, DefaultTheme, NavigationContainer } from '@react-navigation/
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { useTranslation } from 'react-i18next';
 import { BottomTabNavigator } from './BottomTabNavigator';
+import { FONTS } from '../constants/typography';
 import { SettingsScreen } from '../screens/SettingsScreen';
 import { HorsesScreen } from '../screens/HorsesScreen';
 import { MetronomeScreen } from '../screens/MetronomeScreen';
@@ -37,8 +38,9 @@ export function RootNavigator() {
     <NavigationContainer theme={navigationTheme}>
       <Stack.Navigator
         screenOptions={{
-          headerStyle: { backgroundColor: colors.surface },
+          headerStyle: { backgroundColor: colors.barBackground },
           headerTintColor: colors.text,
+          headerTitleStyle: { color: colors.text, fontFamily: FONTS.heading, fontSize: 20 },
         }}
       >
         <Stack.Screen name="Tabs" component={BottomTabNavigator} options={{ headerShown: false }} />

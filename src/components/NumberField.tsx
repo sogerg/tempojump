@@ -1,5 +1,6 @@
 import React from 'react';
-import { StyleSheet, Text, TextInput, View } from 'react-native';
+import { StyleSheet, Text, View } from 'react-native';
+import { ChampTexte } from './Defilement';
 import { useSettings } from '../context/SettingsContext';
 
 interface NumberFieldProps {
@@ -17,7 +18,7 @@ export function NumberField({ label, value, onChangeText, placeholder, suffix }:
     <View style={styles.container}>
       <Text style={[styles.label, { color: colors.textMuted }]}>{label}</Text>
       <View style={[styles.inputRow, { borderColor: colors.border, backgroundColor: colors.segmentBackground }]}>
-        <TextInput
+        <ChampTexte
           style={[styles.input, { color: colors.text }]}
           value={value}
           onChangeText={onChangeText}

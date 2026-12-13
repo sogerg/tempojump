@@ -21,6 +21,8 @@
     "retry": "Tekrar dene",
     "privacyPolicy": "Gizlilik Politikası",
     "termsOfUse": "Kullanım Koşulları",
+    "firstYear": "ilk yıl",
+    "thenPrice": "sonra yılda {{price}}",
     "trialEnded": "Ücretsiz ayın sona erdi",
     "trialDays_one": "{{count}} gün ücretsiz deneme",
     "trialDays_other": "{{count}} gün ücretsiz deneme"

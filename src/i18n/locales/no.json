@@ -21,6 +21,8 @@
     "retry": "Prøv igjen",
     "privacyPolicy": "Personvernerklæring",
     "termsOfUse": "Bruksvilkår",
+    "firstYear": "det første året",
+    "thenPrice": "deretter {{price}} per år",
     "trialEnded": "Gratismåneden din er over",
     "trialDays_one": "{{count}} dags gratis prøveperiode",
     "trialDays_other": "{{count}} dagers gratis prøveperiode"

@@ -1,8 +1,8 @@
 import './src/i18n';
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { StatusBar } from 'expo-status-bar';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
-import { View } from 'react-native';
+import { Modal, View } from 'react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { NavigationBar } from 'expo-navigation-bar';
 import {
@@ -26,6 +26,7 @@ function SubscriptionGate({ children }: { children: React.ReactNode }) {
   const { isPro, isLoading } = useSubscription();
   const { active: trialActive, isTrialLoading } = useTrial();
   const { colors } = useSettings();
+  const [abonnementOuvert, setAbonnementOuvert] = useState(false);
 
   if (isLoading || isTrialLoading) {
     return <View style={{ flex: 1, backgroundColor: colors.background }} />;
@@ -35,8 +36,14 @@ function SubscriptionGate({ children }: { children: React.ReactNode }) {
   }
   return (
     <>
-      <TrialBanner />
+      <TrialBanner onPress={() => setAbonnementOuvert(true)} />
       {children}
+      {/* Se ferme tout seul après l'achat : isPro devient vrai. */}
+      <Modal visible={abonnementOuvert && !isPro} animationType="slide" onRequestClose={() => setAbonnementOuvert(false)}>
+        <SafeAreaProvider>
+          <PaywallScreen onClose={() => setAbonnementOuvert(false)} />
+        </SafeAreaProvider>
+      </Modal>
     </>
   );
 }

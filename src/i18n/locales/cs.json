@@ -21,6 +21,8 @@
     "retry": "Zkusit znovu",
     "privacyPolicy": "Zásady ochrany osobních údajů",
     "termsOfUse": "Podmínky použití",
+    "firstYear": "první rok",
+    "thenPrice": "poté {{price}} ročně",
     "trialEnded": "Tvůj měsíc zdarma skončil",
     "trialDays_one": "Bezplatná zkušební doba {{count}} den",
     "trialDays_few": "Bezplatná zkušební doba {{count}} dny",

@@ -30,12 +30,12 @@ describe('inputUnitSuffix', () => {
 
 describe('formatLength', () => {
   it('affiche en cm sous 1 m et en m au-dessus, en métrique', () => {
-    expect(formatLength(0.9, 'metric')).toBe('90 cm');
-    expect(formatLength(1.1, 'metric')).toBe('1.10 m');
+    expect(formatLength(0.9, 'metric')).toBe('90\u00A0cm');
+    expect(formatLength(1.1, 'metric')).toBe('1.10\u00A0m');
   });
 
   it('affiche en pieds/pouces en impérial', () => {
-    expect(formatLength(1, 'imperial')).toBe('3 ft 3.4 in');
+    expect(formatLength(1, 'imperial')).toBe('3\u00A0ft\u00A03.4\u00A0in');
   });
 });
 
@@ -67,7 +67,7 @@ describe('speedUnitSuffix', () => {
 
 describe('formatSpeed', () => {
   it('formate et arrondit la vitesse avec son unité', () => {
-    expect(formatSpeed(350, 'metric')).toBe('350 m/min');
-    expect(formatSpeed(350, 'imperial')).toBe('383 yd/min');
+    expect(formatSpeed(350, 'metric')).toBe('350\u00A0m/min');
+    expect(formatSpeed(350, 'imperial')).toBe('383\u00A0yd/min');
   });
 });

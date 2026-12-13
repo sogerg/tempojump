@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
-import { StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
+import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { ChampTexte } from '../Defilement';
 import { useTranslation } from 'react-i18next';
 import { Minus, Plus } from 'lucide-react-native';
 import { useSettings } from '../../context/SettingsContext';
@@ -158,7 +159,7 @@ export function ObstacleEditor({
         </TouchableOpacity>
       ) : null}
       <Text style={[styles.label, { color: colors.textMuted, marginTop: 12 }]}>{t('journal.notesLabel')}</Text>
-      <TextInput
+      <ChampTexte
         style={[styles.note, { borderColor: colors.border, color: colors.text }]}
         value={note}
         onChangeText={(texte) => {

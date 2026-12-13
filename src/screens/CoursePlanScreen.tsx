@@ -10,6 +10,7 @@ import {
   TouchableOpacity,
   View,
 } from 'react-native';
+import { Defilement, ChampTexte } from '../components/Defilement';
 import { useTranslation } from 'react-i18next';
 import { useRoute } from '@react-navigation/native';
 import * as ImagePicker from 'expo-image-picker';
@@ -168,7 +169,7 @@ export function CoursePlanScreen() {
   return (
     <View style={{ flex: 1, backgroundColor: colors.background }}>
       <ScreenWatermark />
-      <ScrollView contentContainerStyle={styles.content}>
+      <Defilement contentContainerStyle={styles.content}>
       <IntroCard title={t('coursePlan.title')} subtitle={t('coursePlan.subtitle')} />
 
       {plans.length > 0 ? (
@@ -199,7 +200,7 @@ export function CoursePlanScreen() {
           style={[styles.photoButton, { backgroundColor: colors.primary }]}
           onPress={() => pickPhoto('camera')}
         >
-          <Camera size={16} color={colors.iconGoldActive} />
+          <Camera size={16} color={colors.iconOnPrimary} />
           <Text style={[styles.photoButtonText, { color: colors.primaryText }]}>{t('coursePlan.takePhoto')}</Text>
         </TouchableOpacity>
         <TouchableOpacity
@@ -214,7 +215,7 @@ export function CoursePlanScreen() {
       {currentPlan ? (
         <>
           <View style={{ marginTop: 14, marginBottom: 10 }}>
-            <TextInput
+            <ChampTexte
               style={[styles.nameInput, { borderColor: colors.border, color: colors.text }]}
               value={currentPlan.name}
               onChangeText={(text) => setCurrentPlan((prev) => (prev ? { ...prev, name: text } : prev))}
@@ -288,7 +289,7 @@ export function CoursePlanScreen() {
               style={[styles.primaryButton, { backgroundColor: colors.primary }]}
               onPress={() => handleSave()}
             >
-              <Save size={16} color={colors.iconGoldActive} />
+              <Save size={16} color={colors.iconOnPrimary} />
               <Text style={[styles.primaryButtonText, { color: colors.primaryText }]}>{t('coursePlan.save')}</Text>
             </TouchableOpacity>
             <TouchableOpacity
@@ -303,7 +304,7 @@ export function CoursePlanScreen() {
       ) : (
         <Text style={[styles.hint, { color: colors.textMuted }]}>{t('coursePlan.hintNoPhoto')}</Text>
       )}
-      </ScrollView>
+      </Defilement>
 
       <CoursePlanEditorScreen
         visible={editorVisible}

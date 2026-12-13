@@ -29,7 +29,7 @@ export function SegmentedControl<T extends string>({
     <View style={[styles.container, { backgroundColor: colors.segmentBackground }]}>
       {options.map((option) => {
         const isActive = option.value === value;
-        const iconColor = isActive ? colors.iconGoldActive : colors.accentGold;
+        const iconColor = isActive ? colors.iconOnPrimary : colors.accentGold;
         const Icon = option.icon;
 
         if (!isActive) {

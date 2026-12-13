@@ -1,5 +1,6 @@
 import React, { useCallback, useMemo, useState } from 'react';
-import { Alert, I18nManager, ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { Alert, I18nManager, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { Defilement } from '../../components/Defilement';
 import { useTranslation } from 'react-i18next';
 import { useFocusEffect, useNavigation, useRoute } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
@@ -29,6 +30,9 @@ import { CoursePlan, Horse, JournalEntry } from '../../types';
 function generateId(): string {
   return `${Date.now()}-${Math.random().toString(36).slice(2, 9)}`;
 }
+
+// iPhone seulement : iOS ignore les marges écrites dans le HTML. Android lit celles de @page.
+const MARGES_PDF = { top: 40, bottom: 40, left: 36, right: 36 };
 
 export function RecoSummaryScreen() {
   const { t, i18n } = useTranslation();
@@ -122,7 +126,7 @@ export function RecoSummaryScreen() {
   // ⚠️ S24 : contrôler le PDF par « Imprimer → Enregistrer au format PDF », jamais par la feuille de partage.
   const imprimer = async () => {
     try {
-      await Print.printAsync({ html: html() });
+      await Print.printAsync({ html: html(), margins: MARGES_PDF });
     } catch {
       Alert.alert(t('reco.pdfError'));
     }
@@ -130,7 +134,7 @@ export function RecoSummaryScreen() {
 
   const partagerPdf = async () => {
     try {
-      const { uri } = await Print.printToFileAsync({ html: html() });
+      const { uri } = await Print.printToFileAsync({ html: html(), width: 595, height: 842, margins: MARGES_PDF });
       if (await Sharing.isAvailableAsync()) {
         await Sharing.shareAsync(uri, { mimeType: 'application/pdf', UTI: 'com.adobe.pdf', dialogTitle: titre });
       }
@@ -188,7 +192,7 @@ export function RecoSummaryScreen() {
 
   return (
     <View style={{ flex: 1, backgroundColor: colors.background }}>
-      <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
+      <Defilement contentContainerStyle={styles.content}>
         <Text style={[styles.titre, { color: colors.text }]}>{titre}</Text>
         <Text style={[styles.sousTitre, { color: colors.textMuted }]}>
           {dateTexte} · {t(`terrain.${walk.terrain}`)}
@@ -304,7 +308,7 @@ export function RecoSummaryScreen() {
             <BigButton label={t('common.delete')} icon={Trash2} variant="danger" onPress={supprimer} />
           </View>
         </View>
-      </ScrollView>
+      </Defilement>
 
       <ChoiceModal
         visible={choixPlan}

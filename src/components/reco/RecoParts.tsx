@@ -78,7 +78,7 @@ export function BigButton({
       disabled={disabled}
       accessibilityRole="button"
     >
-      {Icon ? <Icon size={tall ? 28 : 18} color={variant === 'primary' ? colors.iconGoldActive : texte} /> : null}
+      {Icon ? <Icon size={tall ? 28 : 18} color={variant === 'primary' ? colors.iconOnPrimary : texte} /> : null}
       <Text style={[styles.bigButtonText, { color: texte, fontSize: tall ? 24 : 15 }]}>{label}</Text>
     </TouchableOpacity>
   );

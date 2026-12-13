@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
-import { ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
+import { StyleSheet, Text, View } from 'react-native';
+import { Defilement, ChampTexte } from '../../components/Defilement';
 import { useTranslation } from 'react-i18next';
 import { useNavigation } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
@@ -87,7 +88,7 @@ export function RecoStartScreen() {
   return (
     <View style={{ flex: 1, backgroundColor: colors.background }}>
       <ScreenWatermark />
-      <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
+      <Defilement contentContainerStyle={styles.content}>
         <IntroCard title={t('reco.startTitle')} subtitle={t('reco.startSubtitle')} />
 
         {!etalonne ? (
@@ -177,7 +178,7 @@ export function RecoStartScreen() {
         ) : null}
 
         <Text style={[styles.sectionLabel, { color: colors.textMuted }]}>{t('reco.eventNameLabel')}</Text>
-        <TextInput
+        <ChampTexte
           style={[styles.input, { borderColor: colors.border, color: colors.text }]}
           value={eventName}
           onChangeText={setEventName}
@@ -186,7 +187,7 @@ export function RecoStartScreen() {
         />
 
         <BigButton label={t('reco.begin')} icon={Footprints} onPress={commencer} disabled={!horse || !vitesseOk} tall />
-      </ScrollView>
+      </Defilement>
     </View>
   );
 }

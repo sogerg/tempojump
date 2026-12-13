@@ -10,6 +10,7 @@ import {
   TouchableOpacity,
   View,
 } from 'react-native';
+import { ChampTexte, useHauteurClavier } from '../components/Defilement';
 import { useTranslation } from 'react-i18next';
 import Svg, { Polyline } from 'react-native-svg';
 import { Gesture, GestureDetector, GestureHandlerRootView } from 'react-native-gesture-handler';
@@ -228,6 +229,8 @@ export function CoursePlanEditorScreen({
     viewportHeightShared.value = height;
   };
 
+  const hauteurClavier = useHauteurClavier();
+
   const handleUndo = () => setStrokes((prev) => prev.slice(0, -1));
   const handleClearAll = () => {
     Alert.alert(t('coursePlan.clearConfirmTitle'), '', [
@@ -340,7 +343,7 @@ export function CoursePlanEditorScreen({
           </View>
         </GestureDetector>
 
-        <View style={[styles.bottomBar, { backgroundColor: colors.surface }]}>
+        <View style={[styles.bottomBar, { backgroundColor: colors.surface, transform: [{ translateY: -hauteurClavier }] }]}>
           {mode === 'draw' ? (
             <View style={styles.drawToolbar}>
               <View style={styles.colorRow}>
@@ -380,11 +383,12 @@ export function CoursePlanEditorScreen({
                 >
                   <Minus size={16} color={colors.text} />
                 </TouchableOpacity>
-                <TextInput
+                <ChampTexte
                   style={[styles.stepperInput, { borderColor: colors.border, color: colors.text }]}
                   value={String(markerNumber)}
                   onChangeText={(text) => setMarkerNumber(Math.max(0, Number(text.replace(/[^0-9]/g, '')) || 0))}
                   keyboardType="number-pad"
+                  selectTextOnFocus
                 />
                 <TouchableOpacity
                   style={[styles.stepperButton, { borderColor: colors.border }]}
