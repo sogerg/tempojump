@@ -98,6 +98,15 @@ function androidDescription(lang, content, fullDesc) {
 }
 
 /**
+ * Captures de la langue, sinon celles de sa langue mère : sans capture, Apple montre celles de la
+ * langue principale (le français !) — vu en ligne sur en-GB, en-AU, es-MX et fr-CA le 14/12/2026.
+ */
+function dossierCaptures(racine, lang, mere) {
+  const propre = path.join(racine, lang);
+  return mere && !fs.existsSync(propre) ? path.join(racine, mere) : propre;
+}
+
+/**
  * Contrôles propres aux variantes régionales : elles ne changent que le vocabulaire (nom,
  * sous-titre, mots-clés, promo, description courte, corps). Le paragraphe IMPORTANT (essai),
  * le paragraphe de résiliation et les deux sections Android doivent être IDENTIQUES à ceux de la
@@ -231,7 +240,7 @@ for (const [lang, [playLocale, appleLocale]] of Object.entries(LOCALE_MAP)) {
   writeFile(path.join(androidDir, 'short_description.txt'), shortDesc);
   writeFile(path.join(androidDir, 'full_description.txt'), androidDescription(lang, content, fullDesc));
   copyImages(
-    path.join(GOOGLE_SCREENSHOTS_DIR, lang),
+    dossierCaptures(GOOGLE_SCREENSHOTS_DIR, lang, mere),
     path.join(androidDir, 'images/phoneScreenshots')
   );
 
@@ -253,7 +262,7 @@ for (const [lang, [playLocale, appleLocale]] of Object.entries(LOCALE_MAP)) {
     }
   }
   copyImages(
-    path.join(APPLE_SCREENSHOTS_DIR, lang),
+    dossierCaptures(APPLE_SCREENSHOTS_DIR, lang, mere),
     path.join(FASTLANE_DIR, 'screenshots', appleLocale)
   );
 
