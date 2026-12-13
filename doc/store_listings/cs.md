@@ -73,4 +73,4 @@ Novinka: prohlídka parkuru. Projdi parkur, krokoměr počítá tvé kroky a spo
 
 ### Keywords (100 char max, commas included)
 
-cvalový krok,kůň,distance,parkur,trasa,checklist,jezdec,pony,kadence,skákání
+kůň,koně,skok,cval,parkur,skákání,výpočet,kalkulačka,jezdectví,jezdec,pony,závody,kavalety,kombinace

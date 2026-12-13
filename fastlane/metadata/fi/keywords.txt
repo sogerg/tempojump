@@ -1,1 +1,1 @@
-laukka-askel,hevonen,etäisyys,esteratsastus,rata,kilpailu,tarkistuslista,ratsastaja,poni
+hevonen,laske,laskuri,esteratsastus,rata,ratsastus,ratsastaja,poni,kilpailu,sarja,puomit,askelväli

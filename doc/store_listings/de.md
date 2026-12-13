@@ -65,7 +65,7 @@ Das Abo verlängert sich automatisch um jede Periode, bis es gekündigt wird, un
 
 ### Subtitle (30 char max)
 
-Distanzen & Parcours-Planer
+Parcours abgehen & Distanzen
 
 ### Promotional Text (170 char max)
 
@@ -73,4 +73,4 @@ Neu: Parcoursbegehung. Geh den Parcours ab: Der Schrittzähler zählt mit und be
 
 ### Keywords (100 char max, commas included)
 
-Galoppsprung,Pferd,Distanz,Springreiten,Parcours,Turnier,Checkliste,Reiter,Pony,Kadenz
+Pferd,Galoppsprünge,berechnen,Distanzrechner,Springreiten,Reiten,Reiter,Pony,Turnier,Stangen,Planer

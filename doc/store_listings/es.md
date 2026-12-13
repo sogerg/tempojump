@@ -65,7 +65,7 @@ La suscripción se renueva automáticamente cada periodo hasta que se cancele, y
 
 ### Subtitle (30 char max)
 
-Distancias Relacionadas
+Calcular Trancos y Distancias
 
 ### Promotional Text (170 char max)
 
@@ -73,4 +73,4 @@ Nuevo: reconocimiento a pie. Camina el recorrido, el podómetro cuenta tus pasos
 
 ### Keywords (100 char max, commas included)
 
-zancada,caballo,galope,distancia,salto obstáculos,pista,concurso,checklist,jinete,poni
+calculadora,salto,obstáculos,recorrido,galope,hípica,equitación,jinete,poni,pista,barras,concurso

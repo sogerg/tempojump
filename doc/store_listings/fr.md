@@ -65,7 +65,7 @@ L'abonnement est reconduit automatiquement à chaque période jusqu'à résiliat
 
 ### Subtitle (30 char max)
 
-Contrat de Foulées & Parcours
+Calcul & reco de parcours CSO
 
 ### Promotional Text (170 char max)
 
@@ -73,4 +73,4 @@ Nouveau : la reco en marchant. Marche le parcours, le podomètre compte tes pas 
 
 ### Keywords (100 char max, commas included)
 
-foulées,cheval,amplitude,galop,obstacle,équitation,cavalier,concours,check-list,plan parcours,poney
+distance,obstacle,saut,équitation,cavalier,galop,poney,contrat,plan,barre,calculateur,reconnaissance

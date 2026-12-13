@@ -73,4 +73,4 @@ Távolságok & Pályaterv
 
 ### Keywords (100 char max, commas included)
 
-vágtalépés,ló,távolság,díjugratás,pálya,verseny,ellenőrző lista,lovas,póni,kadencia
+ló,vágta,vágtaugrás,számítás,kalkulátor,díjugratás,pályabejárás,akadály,lovaglás,lovas,póni,verseny

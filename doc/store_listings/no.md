@@ -73,4 +73,4 @@ Nytt: banegåing. Gå banen, skrittelleren teller skrittene dine og regner ut ga
 
 ### Keywords (100 char max, commas included)
 
-galoppsprang,hest,avstand,sprangridning,bane,stevne,sjekkliste,rytter,ponni,kadens
+beregn,kalkulator,sprangridning,bane,hinder,ridning,rytter,ponni,stevne,kombinasjon,bommer

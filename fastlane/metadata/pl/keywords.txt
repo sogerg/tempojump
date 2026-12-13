@@ -1,1 +1,1 @@
-krok galopu,koń,dystans,skoki przez przeszkody,trasa,zawody,checklista,jeździec,kucyk,kadencja
+koń,skoki,przeszkody,kalkulator,trasa,plan,jeździectwo,jeździec,kucyk,zawody,drągi,szereg,galop

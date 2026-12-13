@@ -1,1 +1,1 @@
-galopsprong,paard,afstand,springen,parcours,wedstrijd,checklist,ruiter,pony,cadans
+paard,galopsprongen,berekenen,springen,ruiter,paardrijden,pony,wedstrijd,combinatie,balken,galop

@@ -65,7 +65,7 @@ L'abbonamento si rinnova automaticamente a ogni periodo fino alla disdetta, e si
 
 ### Subtitle (30 char max)
 
-Distanze Correlate e Percorso
+Calcolo Distanze e Percorso
 
 ### Promotional Text (170 char max)
 
@@ -73,4 +73,4 @@ Novità: la ricognizione a piedi. Cammina il percorso, il contapassi conta i tuo
 
 ### Keywords (100 char max, commas included)
 
-falcata,cavallo,galoppo,distanza,salto ostacoli,percorso,concorso,checklist,cavaliere,pony
+ricognizione,salto,ostacoli,galoppo,equitazione,cavaliere,pony,concorso,barriere,tempi,calcolatore

@@ -1,1 +1,1 @@
-Galoppsprung,Pferd,Distanz,Springreiten,Parcours,Turnier,Checkliste,Reiter,Pony,Kadenz
+Pferd,Galoppsprünge,berechnen,Distanzrechner,Springreiten,Reiten,Reiter,Pony,Turnier,Stangen,Planer

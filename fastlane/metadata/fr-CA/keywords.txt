@@ -1,1 +1,1 @@
-galop,amplitude,equitation,cavalier,concours,plan parcours,poney,combinaison,cavalettis,metronome
+calcul,parcours,reconnaissance,reco,cso,équitation,équestre,cavalier,galop,poney,contrat,plan,barre

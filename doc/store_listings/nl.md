@@ -65,7 +65,7 @@ Het abonnement wordt elke periode automatisch verlengd tot je opzegt, en is op e
 
 ### Subtitle (30 char max)
 
-Afstanden & Parcoursplan
+Parcours verkennen & afstanden
 
 ### Promotional Text (170 char max)
 
@@ -73,4 +73,4 @@ Nieuw: parcours verkennen. Loop het parcours, de stappenteller telt je passen en
 
 ### Keywords (100 char max, commas included)
 
-galopsprong,paard,afstand,springen,parcours,wedstrijd,checklist,ruiter,pony,cadans
+paard,galopsprongen,berekenen,springen,ruiter,paardrijden,pony,wedstrijd,combinatie,balken,galop

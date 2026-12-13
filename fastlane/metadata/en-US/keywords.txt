@@ -1,1 +1,1 @@
-stride,horse,canter,distance,show jumping,course,related distances,checklist,pony,rider
+calculator,distance,related,striding,canter,combination,equestrian,rider,pony,pole,grid,hunter

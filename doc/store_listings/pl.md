@@ -65,7 +65,7 @@ Subskrypcja odnawia się automatycznie co okres aż do anulowania i można ją a
 
 ### Subtitle (30 char max)
 
-Odległości i Plan Trasy
+Foule, Odległości i Parkur
 
 ### Promotional Text (170 char max)
 
@@ -73,4 +73,4 @@ Nowość: oglądanie parkuru. Przejdź parkur, krokomierz liczy twoje kroki i ob
 
 ### Keywords (100 char max, commas included)
 
-krok galopu,koń,dystans,skoki przez przeszkody,trasa,zawody,checklista,jeździec,kucyk,kadencja
+koń,skoki,przeszkody,kalkulator,trasa,plan,jeździectwo,jeździec,kucyk,zawody,drągi,szereg,galop

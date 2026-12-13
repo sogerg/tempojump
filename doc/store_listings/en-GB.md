@@ -77,4 +77,4 @@ New: course walk. Walk the course, the pedometer counts your steps and works out
 
 ### Keywords (100 char max, commas included)
 
-canter,course,related,combination,treble,double,oxer,pony,rider,checklist,cavaletti,metronome,yards
+calculator,walk,course,show,jumping,striding,canter,related,combination,equestrian,pony,metronome

@@ -65,7 +65,7 @@ The subscription renews automatically each period until cancelled, and can be ca
 
 ### Subtitle (30 char max)
 
-Related Distances & Courses
+Show Jumping Course Walk
 
 ### Promotional Text (170 char max)
 
@@ -73,4 +73,4 @@ New: course walk. Walk the course, the pedometer counts your steps and works out
 
 ### Keywords (100 char max, commas included)
 
-stride,horse,canter,distance,show jumping,course,related distances,checklist,pony,rider
+calculator,distance,related,striding,canter,combination,equestrian,rider,pony,pole,grid,hunter

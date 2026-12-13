@@ -78,4 +78,4 @@ Nuevo: reconocimiento a pie. Camina el recorrido, el podómetro cuenta tus pasos
 
 ### Keywords (100 char max, commas included)
 
-trancos,galope,distancia,obstaculos,pista,concurso,checklist,jinete,poni,equitacion,hipica,cavaletis
+trancos,calcular,calculadora,distancia,obstaculos,galope,hipica,equitacion,jinete,poni,pista,barras

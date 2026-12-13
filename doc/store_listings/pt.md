@@ -67,7 +67,7 @@ A assinatura renova-se automaticamente a cada período até ser cancelada, e pod
 
 ### Subtitle (30 char max)
 
-Distâncias Relacionadas
+Calcular Distâncias e Percurso
 
 ### Promotional Text (170 char max)
 
@@ -75,4 +75,4 @@ Novo: reconhecimento a pé. Percorra a pista, o pedômetro conta seus passos e c
 
 ### Keywords (100 char max, commas included)
 
-passada,cavalo,galope,distância,salto obstáculos,pista,prova,checklist,cavaleiro,pônei
+calculadora,salto,obstáculos,reconhecimento,galope,equitação,hipismo,cavaleiro,pónei,prova,lances

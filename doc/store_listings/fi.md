@@ -73,4 +73,4 @@ Uutta: radankävely. Kävele rata, askelmittari laskee askeleesi ja laskee laukk
 
 ### Keywords (100 char max, commas included)
 
-laukka-askel,hevonen,etäisyys,esteratsastus,rata,kilpailu,tarkistuslista,ratsastaja,poni
+hevonen,laske,laskuri,esteratsastus,rata,ratsastus,ratsastaja,poni,kilpailu,sarja,puomit,askelväli

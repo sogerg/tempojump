@@ -73,4 +73,4 @@ Nytt: bangång. Gå banan, stegräknaren räknar dina steg och räknar ut galopp
 
 ### Keywords (100 char max, commas included)
 
-galoppsteg,häst,avstånd,hoppning,bana,tävling,checklista,ryttare,ponny,kadens
+galoppsprång,beräkna,banhoppning,hoppning,bana,hinder,ridning,ridsport,ryttare,ponny,tävling,bommar

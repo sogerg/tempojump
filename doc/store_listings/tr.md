@@ -73,4 +73,4 @@ Yeni: parkur yürüyüşü. Parkuru yürü, adımsayar adımlarını sayar ve at
 
 ### Keywords (100 char max, commas included)
 
-dörtnal adımı,at,mesafe,engel atlama,parkur,yarış,kontrol listesi,binici,midilli,kadans
+dörtnal,fule,hesapla,hesaplama,engel,atlama,binicilik,binici,midilli,yarışma,konkur,kombinasyon

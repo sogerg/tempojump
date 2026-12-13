@@ -214,9 +214,9 @@ let processed = 0;
 for (const [lang, [playLocale, appleLocale]] of Object.entries(LOCALE_MAP)) {
   const mdPath = path.join(LISTINGS_DIR, `${lang}.md`);
   if (!fs.existsSync(mdPath)) { console.warn('missing', mdPath); continue; }
-  const content = fs.readFileSync(mdPath, 'utf8');
+  const content = fs.readFileSync(mdPath, 'utf8').replace(/\r\n/g, '\n'); // copie de travail Windows en CRLF
   const mere = VARIANTES[lang] && VARIANTES[lang][2];
-  if (mere) controlerVariante(lang, content, fs.readFileSync(path.join(LISTINGS_DIR, `${mere}.md`), 'utf8'));
+  if (mere) controlerVariante(lang, content, fs.readFileSync(path.join(LISTINGS_DIR, `${mere}.md`), 'utf8').replace(/\r\n/g, '\n'));
 
   const appName = section(content, 'App Name (30 char max)');
   const shortDesc = section(content, 'Short Description (80 char max)');

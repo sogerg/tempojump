@@ -75,4 +75,4 @@ Mới: khảo sát sân bằng bước bộ. Đi bộ lộ trình, máy đếm b
 
 ### Keywords (100 char max, commas included)
 
-sải bước,ngựa,khoảng cách,nhảy vượt chướng ngại,đường đua,thi đấu,danh sách,kỵ sĩ,ngựa nhỏ
+tính,cưỡi,nhảy,vượt,chướng ngại,rào,kỵ sĩ,thi đấu,pony,phi,đường đua,luyện tập,mã thuật

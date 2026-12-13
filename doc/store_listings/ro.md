@@ -73,4 +73,4 @@ Nou: recunoașterea pe jos. Mergi pe parcurs, pedometrul îți numără pașii �
 
 ### Keywords (100 char max, commas included)
 
-pas galop,cal,distanță,sărituri obstacole,traseu,concurs,checklist,călăreț,ponei,cadență
+cal,fulee,calcul,calculator,sărituri,obstacole,parcurs,echitație,hipism,călăreț,ponei,concurs,bare

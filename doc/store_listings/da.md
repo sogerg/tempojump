@@ -73,4 +73,4 @@ Nyt: banegennemgang. Gå banen, skridttælleren tæller dine skridt og beregner 
 
 ### Keywords (100 char max, commas included)
 
-galopspring,hest,afstand,spring,bane,stævne,tjekliste,rytter,pony,kadence
+beregn,beregner,springning,bane,forhindring,ridning,ridesport,rytter,pony,stævne,kombination,bomme

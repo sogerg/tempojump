@@ -1,5 +1,15 @@
 # Statut TempoJump
 
+## 13/12/2026 — ASO de la prochaine version (1.1.1) : préparé, RIEN d'envoyé à Apple
+Constat de l'utilisateur : « calcul foulées cheval » ne trouve pas l'app. Vérifié sur la recherche App Store web (`docs/scripts/rang-recherche-app-store.js`).
+- **Cause** : « calcul » n'était dans aucun champ indexé FR (nom, sous-titre, mots-clés) et « foulées », « cheval » étaient répétés dans les mots-clés. La description n'est pas indexée. Même défaut dans la plupart des langues.
+- Rangs FR avant : foulées de cheval 1, foulées cheval 1, calcul foulées 1 (web ; absent sur le téléphone de l'utilisateur), distance cheval 1, plan parcours cheval 1, contrat de foulées 1 ; ABSENTE : calcul foulées cheval, calcul cheval, parcours cso, reconnaissance cso, cso cheval, saut obstacle cheval, distance obstacles cheval.
+- Absente aussi : US « horse course walk », « course walk » ; DE « Galoppsprünge berechnen », « Parcours abgehen » ; ES « trancos caballo » ; IT « calcolo falcate » ; NL « galopsprongen » ; SE « galoppsprång » (termes très peu disputés).
+- **Fait** : sous-titres (fr, en, de, es, it, nl, pl, pt) et mots-clés des 29 fiches, aucun mot répété (`scripts/aso-mots-cles-1.1.1.js`, contrôle bloquant), fastlane régénéré. Noms inchangés.
+- Ces champs ne changent qu'avec une nouvelle version soumise. Mesurer les mêmes termes 2 semaines après la mise en ligne.
+- 225 installations, 1 achat, 0 note au 12/12 : les termes larges (équitation, saut d'obstacles) demandent des avis, pas des mots-clés.
+- **Promo annuel** (à trancher : prix, dates) : aucune offre en place. Le paywall n'affiche que `priceString` : une offre d'introduction payante ne s'y verrait pas sans code (prix de la 1re année, puis prix normal).
+
 ## 28/10/2026 — 1.1.0 « Reco en marchant » (branche `v1.1-reco`, rien de construit ni d'envoyé)
 Spécification : `doc/cahier-des-charges-1.1-reco-en-marchant.md` (§7 : historique séparé et vitesses
 300–400 m/min notés « par défaut, à confirmer par l'utilisateur »). Accès : dans Pro comme le reste

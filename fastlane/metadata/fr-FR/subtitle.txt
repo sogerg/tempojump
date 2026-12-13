@@ -1,1 +1,1 @@
-Contrat de Foulées & Parcours
+Calcul & reco de parcours CSO

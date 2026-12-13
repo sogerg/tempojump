@@ -78,4 +78,4 @@ Nouveau : la reco en marchant. Marche le parcours, le podomètre compte tes pas 
 
 ### Keywords (100 char max, commas included)
 
-galop,amplitude,equitation,cavalier,concours,plan parcours,poney,combinaison,cavalettis,metronome
+calcul,parcours,reconnaissance,reco,cso,équitation,équestre,cavalier,galop,poney,contrat,plan,barre
