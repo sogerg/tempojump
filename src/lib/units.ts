@@ -11,7 +11,7 @@ export type UnitSystem = 'metric' | 'imperial';
  */
 export function formatNumber(value: number, decimals: number): string {
   try {
-    return new Intl.NumberFormat(i18n.language || 'en', {
+    return new Intl.NumberFormat(`${i18n.language || 'en'}-u-nu-latn`, {
       minimumFractionDigits: decimals,
       maximumFractionDigits: decimals,
     }).format(value);

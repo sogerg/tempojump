@@ -46,7 +46,7 @@ export function offreIntro(produit: ProduitAvecIntro | null | undefined, eligibl
 export function remiseLisible(remise: number, langue: string): string {
   const arrondie = -Math.round(remise * 100) / 100;
   try {
-    return new Intl.NumberFormat(langue, { style: 'percent', maximumFractionDigits: 0 }).format(arrondie);
+    return new Intl.NumberFormat(`${langue}-u-nu-latn`, { style: 'percent', maximumFractionDigits: 0 }).format(arrondie);
   } catch {
     return `${Math.round(arrondie * 100)} %`;
   }
