@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Alert, ScrollView, StyleSheet, Switch, Text, TouchableOpacity, View } from 'react-native';
+import { Alert, StyleSheet, Switch, Text, TouchableOpacity, View, Platform } from 'react-native';
+import { Defilement } from '../../components/Defilement';
 import { useTranslation } from 'react-i18next';
 import { useNavigation, useRoute } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
@@ -157,7 +158,7 @@ export function RecoWalkScreen() {
 
   return (
     <View style={{ flex: 1, backgroundColor: colors.background }}>
-      <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
+      <Defilement contentContainerStyle={styles.content}>
         <Text style={[styles.etat, { color: podo.etat === 'actif' && !enPause ? colors.primary : colors.textMuted }]}>
           {etatTexte}
         </Text>
@@ -182,7 +183,7 @@ export function RecoWalkScreen() {
           )}
           <Text style={[styles.compteurDetail, { color: colors.text }]}>
             {isoler(formatLength(pasEnMetres(pasCourant, walk.longueurPas), unitSystem))}
-            {apercu
+            {apercu && pasCourant > 0
               ? `  ·  ${t('reco.liveStrides', {
                   // Borné à 0 : « -1,0 théoriques » s'affichait à 0 pas (S24, 28/10).
                   theoriques: isoler(formatNumber(Math.max(0, apercu.fouleesTheoriques), 1)),
@@ -235,7 +236,7 @@ export function RecoWalkScreen() {
         {podo.etat === 'actif' ? (
           <View style={styles.manuelRow}>
             <Text style={{ color: colors.text, fontSize: 15, flex: 1 }}>{t('reco.manualMode')}</Text>
-            <Switch value={manuelChoisi} onValueChange={setManuelChoisi} />
+            <Switch value={manuelChoisi} onValueChange={setManuelChoisi} trackColor={{ true: colors.primary, false: colors.border }} thumbColor={Platform.OS === 'android' ? colors.surface : undefined} />
           </View>
         ) : null}
 
@@ -299,7 +300,7 @@ export function RecoWalkScreen() {
         ) : null}
 
         <BigButton label={t('reco.finish')} icon={Flag} onPress={terminer} disabled={walk.obstacles.length === 0} />
-      </ScrollView>
+      </Defilement>
     </View>
   );
 }

@@ -48,7 +48,7 @@ export function BottomTabNavigator() {
         headerRight,
         headerStatusBarHeight: 14,
         tabBarActiveTintColor: colors.iconGoldActive,
-        tabBarInactiveTintColor: colors.accentGold,
+        tabBarInactiveTintColor: colors.ongletInactif,
         tabBarStyle: { backgroundColor: colors.barBackground, borderTopColor: colors.border },
         headerStyle: { backgroundColor: colors.barBackground, height: 64 },
         headerTitleStyle: { color: colors.text, fontFamily: FONTS.heading, fontSize: 20 },

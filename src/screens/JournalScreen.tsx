@@ -1,10 +1,12 @@
 import React, { useCallback, useState } from 'react';
 import { useFocusEffect } from '@react-navigation/native';
-import { Alert, I18nManager, ScrollView, Share, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
+import { Alert, I18nManager, Share, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { Defilement, ChampTexte } from '../components/Defilement';
 import { useTranslation } from 'react-i18next';
 import * as ImagePicker from 'expo-image-picker';
 import * as Sharing from 'expo-sharing';
 import { useVideoPlayer, VideoView } from 'expo-video';
+import { avecDeuxPoints } from '../lib/ponctuation';
 import { useSettings } from '../context/SettingsContext';
 import { copyToPersistentStorage, loadJournalEntries, saveJournalEntries } from '../lib/storage';
 import { remuxToFastStart } from '../lib/mp4Faststart';
@@ -151,7 +153,7 @@ export function JournalScreen() {
   return (
     <View style={{ flex: 1, backgroundColor: colors.background }}>
       <ScreenWatermark />
-      <ScrollView contentContainerStyle={styles.content}>
+      <Defilement contentContainerStyle={styles.content}>
       <IntroCard title={t('journal.title')} subtitle={t('journal.subtitle')} />
 
       {entries.map((entry) => (
@@ -176,18 +178,18 @@ export function JournalScreen() {
 
           {entry.ranking ? (
             <Text style={{ color: colors.primary, fontWeight: '600', marginTop: 4 }}>
-              {t('journal.rankingLabel')} : {entry.ranking}
+              {avecDeuxPoints(t('journal.rankingLabel'))}{entry.ranking}
             </Text>
           ) : null}
           {entry.feeling ? (
             <Text style={{ color: colors.text, marginTop: 4 }}>
-              <Text style={{ fontWeight: '600' }}>{t('journal.feelingLabel')} : </Text>
+              <Text style={{ fontWeight: '600' }}>{avecDeuxPoints(t('journal.feelingLabel'))}</Text>
               {entry.feeling}
             </Text>
           ) : null}
           {entry.improvement ? (
             <Text style={{ color: colors.text, marginTop: 4 }}>
-              <Text style={{ fontWeight: '600' }}>{t('journal.improvementLabel')} : </Text>
+              <Text style={{ fontWeight: '600' }}>{avecDeuxPoints(t('journal.improvementLabel'))}</Text>
               {entry.improvement}
             </Text>
           ) : null}
@@ -202,7 +204,7 @@ export function JournalScreen() {
 
       {isAdding ? (
         <View style={styles.form}>
-          <TextInput
+          <ChampTexte
             style={[styles.input, { borderColor: colors.border, color: colors.text }]}
             value={name}
             onChangeText={setName}
@@ -219,14 +221,14 @@ export function JournalScreen() {
               {I18nManager.isRTL ? <ChevronLeft size={22} color={colors.accentGold} /> : <ChevronRight size={22} color={colors.accentGold} />}
             </TouchableOpacity>
           </View>
-          <TextInput
+          <ChampTexte
             style={[styles.input, { borderColor: colors.border, color: colors.text }]}
             value={ranking}
             onChangeText={setRanking}
             placeholder={t('journal.rankingLabel')}
             placeholderTextColor={colors.placeholder}
           />
-          <TextInput
+          <ChampTexte
             style={[styles.input, styles.notesInput, { borderColor: colors.border, color: colors.text }]}
             value={feeling}
             onChangeText={setFeeling}
@@ -234,7 +236,7 @@ export function JournalScreen() {
             placeholderTextColor={colors.placeholder}
             multiline
           />
-          <TextInput
+          <ChampTexte
             style={[styles.input, styles.notesInput, { borderColor: colors.border, color: colors.text }]}
             value={improvement}
             onChangeText={setImprovement}
@@ -242,7 +244,7 @@ export function JournalScreen() {
             placeholderTextColor={colors.placeholder}
             multiline
           />
-          <TextInput
+          <ChampTexte
             style={[styles.input, styles.notesInput, { borderColor: colors.border, color: colors.text }]}
             value={notes}
             onChangeText={setNotes}
@@ -256,7 +258,7 @@ export function JournalScreen() {
               style={[styles.videoButton, { backgroundColor: colors.primary }]}
               onPress={() => pickVideo('camera')}
             >
-              <Video size={16} color={colors.iconGoldActive} />
+              <Video size={16} color={colors.iconOnPrimary} />
               <Text style={{ color: colors.primaryText, fontWeight: '600' }}>{t('journal.recordVideo')}</Text>
             </TouchableOpacity>
             <TouchableOpacity
@@ -270,7 +272,7 @@ export function JournalScreen() {
           {videoUri ? <Text style={{ color: colors.textMuted, marginTop: 6 }}>{t('journal.videoAttached')}</Text> : null}
 
           <TouchableOpacity style={[styles.primaryButton, { backgroundColor: colors.primary }]} onPress={handleSaveEntry}>
-            <Save size={16} color={colors.iconGoldActive} />
+            <Save size={16} color={colors.iconOnPrimary} />
             <Text style={{ color: colors.primaryText, fontWeight: '700' }}>{t('journal.saveEntry')}</Text>
           </TouchableOpacity>
           <TouchableOpacity
@@ -286,11 +288,11 @@ export function JournalScreen() {
         </View>
       ) : (
         <TouchableOpacity style={[styles.primaryButton, { backgroundColor: colors.primary }]} onPress={() => setIsAdding(true)}>
-          <Plus size={16} color={colors.iconGoldActive} />
+          <Plus size={16} color={colors.iconOnPrimary} />
           <Text style={{ color: colors.primaryText, fontWeight: '700' }}>{t('journal.addEntry')}</Text>
         </TouchableOpacity>
       )}
-      </ScrollView>
+      </Defilement>
     </View>
   );
 }

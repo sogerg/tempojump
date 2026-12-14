@@ -10,6 +10,7 @@ import {
   useWindowDimensions,
   View,
 } from 'react-native';
+import { Defilement, ChampTexte } from '../components/Defilement';
 import { useTranslation } from 'react-i18next';
 import { Plus, X } from 'lucide-react-native';
 import { useSettings } from '../context/SettingsContext';
@@ -126,7 +127,7 @@ function ChecklistSection({
       })}
 
       <View style={styles.addRow}>
-        <TextInput
+        <ChampTexte
           style={[styles.addInput, { borderColor: colors.border, color: colors.text }]}
           value={newItemText}
           onChangeText={onNewItemTextChange}
@@ -266,7 +267,7 @@ export function ChecklistScreen() {
   return (
     <View style={{ flex: 1, backgroundColor: colors.background }}>
       <ScreenWatermark />
-      <ScrollView contentContainerStyle={styles.content}>
+      <Defilement contentContainerStyle={styles.content}>
         <IntroCard title={t('checklist.title')} subtitle={t('checklist.subtitle')} />
 
         {horses.length > 0 ? (
@@ -345,7 +346,7 @@ export function ChecklistScreen() {
         <TouchableOpacity style={[styles.resetButton, { borderColor: colors.danger }]} onPress={resetChecklist}>
           <Text style={[styles.resetButtonText, { color: colors.danger }]}>{t('checklist.resetButton')}</Text>
         </TouchableOpacity>
-      </ScrollView>
+      </Defilement>
     </View>
   );
 }

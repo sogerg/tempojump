@@ -21,6 +21,8 @@
     "retry": "Opnieuw proberen",
     "privacyPolicy": "Privacybeleid",
     "termsOfUse": "Gebruiksvoorwaarden",
+    "firstYear": "het eerste jaar",
+    "thenPrice": "daarna {{price}} per jaar",
     "trialEnded": "Je gratis maand is voorbij",
     "trialDays_one": "{{count}} dag gratis proberen",
     "trialDays_other": "{{count}} dagen gratis proberen"
@@ -209,7 +211,7 @@
   },
   "journal": {
     "title": "Logboek",
-    "subtitle": "Vergelijk je verkende en gereden galopsprongen met de video van je parcours.",
+    "subtitle": "Houd je wedstrijden bij: klassering, gevoel, video en verbeterpunten.",
     "nameLabel": "Rubriek / Wedstrijd",
     "notesLabel": "Parcoursnotities",
     "recordVideo": "Filmen",

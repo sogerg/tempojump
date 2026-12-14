@@ -1,0 +1,22 @@
+No account and no login are required. The app opens straight onto its features.
+
+HOW ACCESS WORKS (unchanged since 1.0.3)
+The app is fully usable for 30 days from first launch, with no purchase and no sign-up: a small line at the top shows the days left. Only after those 30 days does the subscription screen appear. So to review the app, simply open it — every feature, including the course walk below, is available immediately, and nothing needs to be purchased.
+
+The subscription screen shows, for each plan, its name, its duration, its price, and working links to the Privacy Policy and to the standard Apple EULA (guideline 3.1.2(c)); the App Description of every localization also ends with both links. In the App Review sandbox, purchases are not charged. No review unlock code exists in the app.
+
+WHAT'S NEW IN 1.1.1
+- The line at the top of the screen that shows the free days left is now a button: tapping it opens the subscription screen at any time, with a close button (X). Nothing is purchased unless the user confirms with Apple.
+- A pay-up-front introductory offer is configured in App Store Connect on the yearly plan, from January 1 to March 31, 2027, for eligible new subscribers. During that period the yearly card shows the price of the first year and, right below it, the price charged every following year. Both prices come from StoreKit; outside those dates, or for an account that is not eligible, only the regular price appears.
+- Number pads and multi-line fields now have an OK key, and fields scroll above the keyboard.
+- The printed course walk keeps its colors and margins.
+No change to the product identifiers, the subscription plans, the regular prices or the entitlement logic. No new permission.
+
+COURSE WALK (introduced in 1.1.0, unchanged)
+Before a show-jumping round, riders walk the course on foot and count their steps between fences. How to reach it: first tab (Converter) > "Course walk" button > "New course walk" > choose a horse and a speed > "Start the course walk".
+- While walking, the screen shows the steps counted since the last fence, the distance, and the theoretical and advised number of strides. Tap "Fence" at each fence (and "Next element of the combination" inside a combination). "−" / "+" correct the pedometer by one step.
+- "Finish" opens a summary that can be printed or shared as a PDF, placed on a course plan photo, and linked to a logbook entry.
+- The screen stays awake during the walk only.
+
+Permission — Motion & Fitness (NSMotionUsageDescription, localized in the app's 25 languages): requested only when the rider starts a course walk, to read the step count from Core Motion. Step data stays on the device; nothing is sent anywhere, and the app has no server. If access is refused, the walk still works: the rider types the steps counted by hand ("Count my steps myself").
+To test on a desk, the counter only rises when the device is actually walked; the "+" button adds steps manually.

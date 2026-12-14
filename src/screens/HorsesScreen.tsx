@@ -1,10 +1,13 @@
 import React, { useState } from 'react';
-import { Alert, ScrollView, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
+import { Alert, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { Defilement, ChampTexte } from '../components/Defilement';
 import { useTranslation } from 'react-i18next';
 import { NumberField } from '../components/NumberField';
 import { IntroCard } from '../components/IntroCard';
 import { ScreenWatermark } from '../components/ScreenWatermark';
 import { useHorses } from '../context/HorseContext';
+import { isoler } from '../lib/bidi';
+import { avecDeuxPoints } from '../lib/ponctuation';
 import { useSettings } from '../context/SettingsContext';
 import { DEFAULT_WITHERS_HEIGHT } from '../constants/horseDefaults';
 
@@ -37,7 +40,7 @@ export function HorsesScreen() {
   return (
     <View style={{ flex: 1, backgroundColor: colors.background }}>
       <ScreenWatermark />
-      <ScrollView contentContainerStyle={styles.content}>
+      <Defilement contentContainerStyle={styles.content}>
       <IntroCard title={t('mounts.title')} />
 
       {horses.map((horse) => {
@@ -53,7 +56,7 @@ export function HorsesScreen() {
             <TouchableOpacity style={styles.horseInfo} onPress={() => selectHorse(horse.id)}>
               <Text style={[styles.horseName, { color: colors.text }]}>{horse.name}</Text>
               <Text style={[styles.horseMeta, { color: colors.textMuted }]}>
-                {t('mounts.withersHeightLabel')} : {horse.withersHeight} cm
+                {avecDeuxPoints(t('mounts.withersHeightLabel'))}{isoler(`${horse.withersHeight}\u00A0cm`)}
               </Text>
             </TouchableOpacity>
             <TouchableOpacity onPress={() => handleRemoveHorse(horse.id, horse.name)}>
@@ -67,7 +70,7 @@ export function HorsesScreen() {
       <View style={{ marginBottom: 14 }}>
         <Text style={[styles.sectionLabel, { color: colors.textMuted }]}>{t('mounts.nameLabel')}</Text>
         <View style={[styles.textInputWrapper, { borderColor: colors.border, backgroundColor: colors.surface }]}>
-          <TextInput
+          <ChampTexte
             style={[styles.textInput, { color: colors.text }]}
             value={newName}
             onChangeText={setNewName}
@@ -87,7 +90,7 @@ export function HorsesScreen() {
       <TouchableOpacity style={[styles.primaryButton, { backgroundColor: colors.primary }]} onPress={handleAddHorse}>
         <Text style={[styles.primaryButtonText, { color: colors.primaryText }]}>{t('mounts.addButton')}</Text>
       </TouchableOpacity>
-      </ScrollView>
+      </Defilement>
     </View>
   );
 }

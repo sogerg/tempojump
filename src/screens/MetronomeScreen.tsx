@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { ScrollView, StyleSheet, Text, TouchableOpacity, Vibration, View } from 'react-native';
+import { StyleSheet, Text, TouchableOpacity, Vibration, View } from 'react-native';
+import { Defilement } from '../components/Defilement';
 import { useTranslation } from 'react-i18next';
 import { useAudioPlayer } from 'expo-audio';
 import { NumberField } from '../components/NumberField';
@@ -67,7 +68,7 @@ export function MetronomeScreen() {
   return (
     <View style={{ flex: 1, backgroundColor: colors.background }}>
       <ScreenWatermark />
-      <ScrollView contentContainerStyle={styles.content}>
+      <Defilement contentContainerStyle={styles.content}>
       <IntroCard title={t('metronome.title')} subtitle={t('metronome.subtitle')} />
 
       <Text style={[styles.sectionLabel, { color: colors.textMuted }]}>{t('horsePicker.label')}</Text>
@@ -109,7 +110,7 @@ export function MetronomeScreen() {
           {selectedHorse ? t('metronome.hintNoSpeed') : t('metronome.hintNoMount')}
         </Text>
       )}
-      </ScrollView>
+      </Defilement>
     </View>
   );
 }

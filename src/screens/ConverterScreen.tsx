@@ -1,5 +1,6 @@
 import React, { useMemo, useState } from 'react';
-import { Image, ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { Image, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { Defilement } from '../components/Defilement';
 import { useNavigation } from '@react-navigation/native';
 import { useTranslation } from 'react-i18next';
 import { ChevronRight, Droplets, Footprints, Zap } from 'lucide-react-native';
@@ -83,7 +84,7 @@ export function ConverterScreen() {
   return (
     <View style={{ flex: 1, backgroundColor: colors.background }}>
       <ScreenWatermark />
-      <ScrollView contentContainerStyle={styles.content}>
+      <Defilement contentContainerStyle={styles.content}>
         <IntroCard title={t('converter.title')} subtitle={t('converter.subtitle')} />
 
         {/* 1.1 : entrée de la reco en marchant (historique « Recos », puis « Nouvelle reco »). */}
@@ -92,7 +93,7 @@ export function ConverterScreen() {
           onPress={() => navigation.navigate('RecoList' as never)}
           accessibilityRole="button"
         >
-          <Footprints size={26} color={colors.iconGoldActive} />
+          <Footprints size={26} color={colors.iconOnPrimary} />
           <View style={{ flex: 1 }}>
             <Text style={[styles.recoTitle, { color: colors.primaryText }]}>{t('reco.homeButton')}</Text>
             <Text style={[styles.recoText, { color: colors.primaryText }]}>{t('reco.homeHint')}</Text>
@@ -167,7 +168,7 @@ export function ConverterScreen() {
             {selectedHorse ? t('converter.hintNoSteps') : t('converter.hintNoMount')}
           </Text>
         )}
-      </ScrollView>
+      </Defilement>
     </View>
   );
 }

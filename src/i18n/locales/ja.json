@@ -7,7 +7,7 @@
   },
   "paywall": {
     "title": "TempoJump Pro",
-    "subtitle": "メトロノーム、コースプラン、ジャーナルなど、すべての機能をアンロック。",
+    "subtitle": "メトロノーム、経路図、ジャーナルなど、すべての機能をアンロック。",
     "weekly": "週間",
     "yearly": "年間",
     "perWeek": "/ 週",
@@ -21,6 +21,8 @@
     "retry": "再試行",
     "privacyPolicy": "プライバシーポリシー",
     "termsOfUse": "利用規約",
+    "firstYear": "初年度",
+    "thenPrice": "2年目以降は年額 {{price}}",
     "trialEnded": "無料の1か月が終了しました",
     "trialDays_other": "{{count}}日間無料トライアル"
   },
@@ -208,7 +210,7 @@
   },
   "journal": {
     "title": "走行記録",
-    "subtitle": "下見での予定完歩数と実際の完歩数を、走行動画とともに比較・振り返り。",
+    "subtitle": "競技会の記録を残しましょう：順位、感触、動画、改善点。",
     "nameLabel": "競技名 / クラス",
     "notesLabel": "走行メモ",
     "recordVideo": "撮影",

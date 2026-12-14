@@ -7,7 +7,7 @@
   },
   "paywall": {
     "title": "TempoJump Pro",
-    "subtitle": "Lås op for alle funktioner: metronom, ruteplan, dagbog og mere.",
+    "subtitle": "Lås op for alle funktioner: metronom, baneskitse, dagbog og mere.",
     "weekly": "Ugentligt",
     "yearly": "Årligt",
     "perWeek": "/ uge",
@@ -21,6 +21,8 @@
     "retry": "Prøv igen",
     "privacyPolicy": "Privatlivspolitik",
     "termsOfUse": "Betingelser for brug",
+    "firstYear": "det første år",
+    "thenPrice": "derefter {{price}} om året",
     "trialEnded": "Din gratismåned er slut",
     "trialDays_one": "{{count}} dags gratis prøveperiode",
     "trialDays_other": "{{count}} dages gratis prøveperiode"
@@ -209,7 +211,7 @@
   },
   "journal": {
     "title": "Logbog",
-    "subtitle": "Sammenlign dine planlagte galopspring fra banegennemgangen med dem du faktisk red (på video).",
+    "subtitle": "Hold styr på dine stævner: placering, fornemmelse, video og hvad der kan forbedres.",
     "nameLabel": "Klasse / Stævne",
     "notesLabel": "Noter fra ridtet",
     "recordVideo": "Optag video",

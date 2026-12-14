@@ -7,7 +7,7 @@
   },
   "paywall": {
     "title": "TempoJump Pro",
-    "subtitle": "Avaa kaikki ominaisuudet: metronomi, reittisuunnitelma, päiväkirja ja paljon muuta.",
+    "subtitle": "Avaa kaikki ominaisuudet: metronomi, ratasuunnitelma, päiväkirja ja paljon muuta.",
     "weekly": "Viikoittain",
     "yearly": "Vuosittain",
     "perWeek": "/ viikko",
@@ -21,6 +21,8 @@
     "retry": "Yritä uudelleen",
     "privacyPolicy": "Tietosuojakäytäntö",
     "termsOfUse": "Käyttöehdot",
+    "firstYear": "ensimmäinen vuosi",
+    "thenPrice": "sen jälkeen {{price}} vuodessa",
     "trialEnded": "Ilmainen kuukautesi on päättynyt",
     "trialDays_one": "{{count}} päivän ilmainen kokeilu",
     "trialDays_other": "{{count}} päivän ilmainen kokeilu"
@@ -209,7 +211,7 @@
   },
   "journal": {
     "title": "Päiväkirja",
-    "subtitle": "Vertaa radankävelyssä suunniteltuja laukka-askelia todelliseen suoritukseen videosi avulla.",
+    "subtitle": "Pidä kirjaa kilpailuistasi: sijoitus, tuntuma, video ja kehityskohteet.",
     "nameLabel": "Luokka / Kilpailu",
     "notesLabel": "Ratameno-muistiinpanot",
     "recordVideo": "Kuvaa video",

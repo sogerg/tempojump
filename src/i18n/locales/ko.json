@@ -7,7 +7,7 @@
   },
   "paywall": {
     "title": "TempoJump Pro",
-    "subtitle": "메트로놈, 코스 플랜, 저널 등 모든 기능을 잠금 해제하세요.",
+    "subtitle": "메트로놈, 코스 배치도, 저널 등 모든 기능을 잠금 해제하세요.",
     "weekly": "주간",
     "yearly": "연간",
     "perWeek": "/ 주",
@@ -21,6 +21,8 @@
     "retry": "다시 시도",
     "privacyPolicy": "개인정보 처리방침",
     "termsOfUse": "이용약관",
+    "firstYear": "첫해",
+    "thenPrice": "이후 연 {{price}}",
     "trialEnded": "무료 한 달이 끝났습니다",
     "trialDays_other": "{{count}}일 무료 체험"
   },
@@ -208,7 +210,7 @@
   },
   "journal": {
     "title": "주행 기록 일지",
-    "subtitle": "복기 영상을 보며 답사 때 계획한 완보 수와 실제 경기 주행 시의 완보 수를 비교하세요.",
+    "subtitle": "대회 기록을 남기세요: 순위, 느낌, 영상, 개선할 점.",
     "nameLabel": "클래스 / 대회명",
     "notesLabel": "코스 복기 메모",
     "recordVideo": "촬영",

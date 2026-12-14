@@ -7,7 +7,7 @@
   },
   "paywall": {
     "title": "TempoJump Pro",
-    "subtitle": "Deblochează toate funcțiile: metronom, plan de traseu, jurnal și multe altele.",
+    "subtitle": "Deblochează toate funcțiile: metronom, schiță de parcurs, jurnal și multe altele.",
     "weekly": "Săptămânal",
     "yearly": "Anual",
     "perWeek": "/ săptămână",
@@ -21,6 +21,8 @@
     "retry": "Reîncearcă",
     "privacyPolicy": "Politica de confidențialitate",
     "termsOfUse": "Termeni de utilizare",
+    "firstYear": "în primul an",
+    "thenPrice": "apoi {{price}} pe an",
     "trialEnded": "Luna ta gratuită s-a încheiat",
     "trialDays_one": "Probă gratuită de {{count}} zi",
     "trialDays_few": "Probă gratuită de {{count}} zile",
@@ -211,7 +213,7 @@
   },
   "journal": {
     "title": "Jurnal de concurs",
-    "subtitle": "Compară fuleele plănuite la recunoaștere cu cele efectuate, folosind videoclipul parcursului tău.",
+    "subtitle": "Ține evidența concursurilor tale: clasament, senzații, video și ce ai de îmbunătățit.",
     "nameLabel": "Probă / Nume concurs",
     "notesLabel": "Notițe parcurs",
     "recordVideo": "Filmează",
