@@ -1,6 +1,6 @@
 # Statut TempoJump
 
-## 14/12/2026 — 1.1.1 build 22 SOUMISE (branche `v1.1.1`, soumission c6049f1d)
+## 14/12/2026 — ✅ 1.1.1 build 22 VALIDÉE le jour même, en vente (soumission c6049f1d ; fusionnée dans `master`, tag v1.1.1)
 
 - **Fiche** : ASO des 29 locales envoyé (« calcul » en fr-FR) ; captures ajoutées en en-GB, en-AU, es-MX et fr-CA,
   absentes depuis la 1.1.0 (Apple y montrait les captures françaises, langue principale).
@@ -11,7 +11,7 @@
   contrastes des boutons et onglets, en-têtes unifiés, texte du journal exact dans les 25 langues, deux-points par
   langue, chiffres et unités en arabe. Tour émulateur fait : clair, sombre, impérial, allemand, arabe ; 187 tests.
 - **Non vu sur iPhone** : barre « OK » du clavier, PDF, achat réel avec l'offre (n'existe qu'à partir du 01/01).
-- **À la validation** : fusionner `v1.1.1` dans `master`, tag v1.1.1. Version suivante : fiche pt-BR séparée.
+- **Version suivante** : fiche pt-BR séparée, titres de captures raccourcis.
 
 ## 13/12/2026 — ASO de la prochaine version (1.1.1) : préparation (envoyée le 14/12)
 Constat de l'utilisateur : « calcul foulées cheval » ne trouve pas l'app. Vérifié sur la recherche App Store web (`docs/scripts/rang-recherche-app-store.js`).
