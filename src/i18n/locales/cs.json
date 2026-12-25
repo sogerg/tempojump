@@ -90,7 +90,7 @@
     "deleteConfirmTitle": "Smazat koně",
     "deleteConfirmMessage": "Smazat \"{{name}}\"?",
     "calibrationTitle": "Kalibrace kroku (prohlídka)",
-    "calibrationSubtitle": "Ujděte známý počet kroků na naměřené vzdálenosti pro výpočet průměrné délky vašeho kroku při prohlídce parkuru.",
+    "calibrationSubtitle": "Ujdi známý počet kroků na naměřené vzdálenosti pro výpočet průměrné délky tvého kroku při prohlídce parkuru.",
     "calibrationDistanceLabel": "Naměřená vzdálenost",
     "calibrationStepsLabel": "Počet kroků",
     "calibrationResultTitle": "Vypočítaná délka kroku",
