@@ -3,7 +3,7 @@
 jest.mock('@react-native-async-storage/async-storage', () =>
   require('@react-native-async-storage/async-storage/jest/async-storage-mock')
 );
-jest.mock('expo-file-system', () => ({ File: class {}, Paths: {} }));
+jest.mock('expo-file-system', () => ({ File: class {}, Paths: { document: { uri: 'file:///ici/' } } }));
 
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import {

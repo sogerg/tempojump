@@ -1,3 +1,4 @@
+import { dossierActuel } from './dossierActuel';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { File, Paths } from 'expo-file-system';
 import { CoursePlan, CustomChecklistItem, Horse, HorseChecklistData, JournalEntry } from '../types';
@@ -20,7 +21,7 @@ const RATING_PROMPT_KEY = '@cavalier/ratingPrompt';
 const COURSE_WALKS_KEY = '@cavalier/courseWalks';
 
 export async function loadHorses(): Promise<Horse[]> {
-  const raw = await AsyncStorage.getItem(HORSES_KEY);
+  const raw = dossierActuel(await AsyncStorage.getItem(HORSES_KEY));
   return raw ? (JSON.parse(raw) as Horse[]) : [];
 }
 
@@ -112,7 +113,7 @@ export function copyToPersistentStorage(sourceUri: string, filename: string): st
 }
 
 export async function loadCoursePlans(): Promise<CoursePlan[]> {
-  const raw = await AsyncStorage.getItem(COURSE_PLANS_KEY);
+  const raw = dossierActuel(await AsyncStorage.getItem(COURSE_PLANS_KEY));
   return raw ? (JSON.parse(raw) as CoursePlan[]) : [];
 }
 
@@ -121,7 +122,7 @@ export async function saveCoursePlans(plans: CoursePlan[]): Promise<void> {
 }
 
 export async function loadJournalEntries(): Promise<JournalEntry[]> {
-  const raw = await AsyncStorage.getItem(JOURNAL_ENTRIES_KEY);
+  const raw = dossierActuel(await AsyncStorage.getItem(JOURNAL_ENTRIES_KEY));
   return raw ? (JSON.parse(raw) as JournalEntry[]) : [];
 }
 
