@@ -1,5 +1,10 @@
 {
   "common": {
+    "discardTitle": "هل تريد تجاهل ما كتبته؟",
+    "discard": "تجاهل",
+    "keepEditing": "متابعة الكتابة",
+    "share": "مشاركة",
+    "edit": "تعديل",
     "cancel": "إلغاء",
     "save": "حفظ",
     "delete": "حذف",
@@ -204,6 +209,7 @@
     "addButton": "إضافة"
   },
   "coursePlan": {
+    "deleteConfirmTitle": "هل تريد حذف هذا المخطط؟",
     "title": "محرر مسار الشوط",
     "subtitle": "صوّر المخطط، ارسم مسارك المثالي ودوّن عدد الوثبات.",
     "defaultName": "مسار جديد",
@@ -214,7 +220,6 @@
     "undo": "تراجع",
     "clear": "مسح الكل",
     "clearConfirmTitle": "مسح الرسم والعلامات؟",
-    "save": "حفظ",
     "share": "مشاركة",
     "shareErrorTitle": "تعذرت مشاركة المسار.",
     "hintNoPhoto": "التقط أو اختر صورة للمسار للبدء.",

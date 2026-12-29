@@ -19,13 +19,14 @@ import { captureRef } from 'react-native-view-shot';
 import Svg, { Polyline } from 'react-native-svg';
 import { useSettings } from '../context/SettingsContext';
 import { copyToPersistentStorage, loadCoursePlans, loadCourseWalks, saveCoursePlans, upsertCourseWalk } from '../lib/storage';
+import { jourMois } from '../lib/dates';
 import { reperesPourPlan } from '../lib/reco';
 import { CoursePlan, DrawingStroke, StrideMarker } from '../types';
 import { fractionToPixel, getContainRect } from '../lib/imageGeometry';
 import { IntroCard } from '../components/IntroCard';
 import { ScreenWatermark } from '../components/ScreenWatermark';
 import { CoursePlanEditorScreen } from './CoursePlanEditorScreen';
-import { Camera, Images, MapPin, PenLine, Save, Share2 } from 'lucide-react-native';
+import { Camera, Images, MapPin, PenLine, Share2, Trash2 } from 'lucide-react-native';
 
 function generateId(): string {
   return `${Date.now()}-${Math.random().toString(36).slice(2, 9)}`;
@@ -36,11 +37,12 @@ type DrawMode = 'draw' | 'mark';
 const DEFAULT_STROKE_COLOR = '#e63946';
 
 export function CoursePlanScreen() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const { colors } = useSettings();
   const captureViewRef = useRef<View>(null);
 
   const [plans, setPlans] = useState<CoursePlan[]>([]);
+  const listePlans = useRef<CoursePlan[]>([]);
   const [currentPlan, setCurrentPlan] = useState<CoursePlan | null>(null);
   const [strokes, setStrokes] = useState<DrawingStroke[]>([]);
   const [markers, setMarkers] = useState<StrideMarker[]>([]);
@@ -66,6 +68,7 @@ export function CoursePlanScreen() {
   React.useEffect(() => {
     (async () => {
       const stored = await loadCoursePlans();
+      listePlans.current = stored;
       setPlans(stored);
       const params = (route.params ?? {}) as { planId?: string; reperes?: string[]; walkId?: string };
       if (!params.reperes) return;
@@ -102,14 +105,14 @@ export function CoursePlanScreen() {
       const persistentUri = copyToPersistentStorage(result.assets[0].uri, `plan-${generateId()}.jpg`);
       const newPlan: CoursePlan = {
         id: generateId(),
-        name: t('coursePlan.defaultName'),
+        name: `${t('coursePlan.defaultName')} · ${jourMois(new Date(), i18n.language)}`,
         createdAt: new Date().toISOString(),
         photoUri: persistentUri,
         strokes: [],
         markers: [],
       };
-      setCurrentPlan(newPlan);
       setStrokes([]);
+      enregistrer(newPlan);
       if (depuisReco) {
         setMarkers(reperesPourPlan([], depuisReco.reperes, generateId));
         setEditorMode('mark');
@@ -128,18 +131,43 @@ export function CoursePlanScreen() {
     setMarkers(plan.markers);
   };
 
-  const handleSave = async (nextStrokes: DrawingStroke[] = strokes, nextMarkers: StrideMarker[] = markers) => {
-    if (!currentPlan) return;
-    const updatedPlan: CoursePlan = { ...currentPlan, strokes: nextStrokes, markers: nextMarkers };
-    const next = [updatedPlan, ...plans.filter((p) => p.id !== updatedPlan.id)];
+  // Tout est gardé au fil de l'eau : photo choisie, éditeur refermé, nom tapé. Un bouton oublié perdait le plan.
+  const enregistrer = async (plan: CoursePlan) => {
+    const connu = listePlans.current.some((p) => p.id === plan.id);
+    const next = connu ? listePlans.current.map((p) => (p.id === plan.id ? plan : p)) : [plan, ...listePlans.current];
+    listePlans.current = next;
     setPlans(next);
-    setCurrentPlan(updatedPlan);
-    await saveCoursePlans(next);
-    // Plan venu d'une reco : la reco garde le lien vers ce plan.
-    if (depuisReco?.walkId) {
-      const walk = (await loadCourseWalks()).find((w) => w.id === depuisReco.walkId);
-      if (walk && walk.planId !== updatedPlan.id) await upsertCourseWalk({ ...walk, planId: updatedPlan.id });
+    setCurrentPlan(plan);
+    try {
+      await saveCoursePlans(next);
+      // Plan venu d'une reco : la reco garde le lien vers ce plan.
+      if (depuisReco?.walkId) {
+        const walk = (await loadCourseWalks()).find((w) => w.id === depuisReco.walkId);
+        if (walk && walk.planId !== plan.id) await upsertCourseWalk({ ...walk, planId: plan.id });
+      }
+    } catch {
+      // l'échec est annoncé par GardeStockage
     }
+  };
+
+  const supprimer = () => {
+    if (!currentPlan) return;
+    Alert.alert(t('coursePlan.deleteConfirmTitle'), currentPlan.name, [
+      { text: t('common.cancel'), style: 'cancel' },
+      {
+        text: t('common.delete'),
+        style: 'destructive',
+        onPress: () => {
+          const next = listePlans.current.filter((p) => p.id !== currentPlan.id);
+          listePlans.current = next;
+          setPlans(next);
+          setCurrentPlan(null);
+          setStrokes([]);
+          setMarkers([]);
+          saveCoursePlans(next).catch(() => undefined); // l'échec est annoncé par GardeStockage
+        },
+      },
+    ]);
   };
 
   const handleShare = async () => {
@@ -165,8 +193,7 @@ export function CoursePlanScreen() {
     setStrokes(nextStrokes);
     setMarkers(nextMarkers);
     setEditorVisible(false);
-    // Depuis une reco, les repères posés sont enregistrés tout de suite (pas d'oubli du bouton).
-    if (depuisReco) handleSave(nextStrokes, nextMarkers);
+    if (currentPlan) enregistrer({ ...currentPlan, strokes: nextStrokes, markers: nextMarkers });
   };
 
   return (
@@ -221,7 +248,7 @@ export function CoursePlanScreen() {
             <ChampTexte
               style={[styles.nameInput, { borderColor: colors.border, color: colors.text }]}
               value={currentPlan.name}
-              onChangeText={(text) => setCurrentPlan((prev) => (prev ? { ...prev, name: text } : prev))}
+              onChangeText={(text) => enregistrer({ ...currentPlan, name: text, strokes, markers })}
               placeholder={t('coursePlan.defaultName')}
               placeholderTextColor={colors.placeholder}
             />
@@ -290,17 +317,17 @@ export function CoursePlanScreen() {
           <View style={styles.actionsRow}>
             <TouchableOpacity
               style={[styles.primaryButton, { backgroundColor: colors.primary }]}
-              onPress={() => handleSave()}
-            >
-              <Save size={16} color={colors.iconOnPrimary} />
-              <Text style={[styles.primaryButtonText, { color: colors.primaryText }]}>{t('coursePlan.save')}</Text>
-            </TouchableOpacity>
-            <TouchableOpacity
-              style={[styles.primaryButton, { backgroundColor: colors.segmentBackground }]}
               onPress={handleShare}
             >
-              <Share2 size={16} color={colors.accentGold} />
-              <Text style={[styles.primaryButtonText, { color: colors.text }]}>{t('coursePlan.share')}</Text>
+              <Share2 size={16} color={colors.iconOnPrimary} />
+              <Text style={[styles.primaryButtonText, { color: colors.primaryText }]}>{t('coursePlan.share')}</Text>
+            </TouchableOpacity>
+            <TouchableOpacity
+              style={[styles.primaryButton, { borderWidth: 1, borderColor: colors.danger }]}
+              onPress={supprimer}
+            >
+              <Trash2 size={16} color={colors.danger} />
+              <Text style={[styles.primaryButtonText, { color: colors.danger }]}>{t('common.delete')}</Text>
             </TouchableOpacity>
           </View>
         </>

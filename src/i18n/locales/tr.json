@@ -1,5 +1,10 @@
 {
   "common": {
+    "discardTitle": "Yazdıkların silinsin mi?",
+    "discard": "Sil",
+    "keepEditing": "Devam et",
+    "share": "Paylaş",
+    "edit": "Düzenle",
     "cancel": "İptal",
     "save": "Kaydet",
     "delete": "Sil",
@@ -196,6 +201,7 @@
     "addButton": "Ekle"
   },
   "coursePlan": {
+    "deleteConfirmTitle": "Bu kroki silinsin mi?",
     "title": "Parkur Düzenleyici",
     "subtitle": "Hakem kulesinin astığı parkur krokisini fotoğrafla, ideal rotanı çiz ve fuleleri not et.",
     "defaultName": "Yeni Parkur",
@@ -206,7 +212,6 @@
     "undo": "Geri al",
     "clear": "Tümünü temizle",
     "clearConfirmTitle": "Çizim ve işaretler temizlensin mi?",
-    "save": "Kaydet",
     "share": "Paylaş",
     "shareErrorTitle": "Parkur paylaşılamadı.",
     "hintNoPhoto": "Başlamak için parkur krokisinin fotoğrafını çek veya seç.",

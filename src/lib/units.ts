@@ -66,7 +66,7 @@ export function inputUnitSuffix(unitSystem: UnitSystem): string {
 /** Formate une longueur en mètres pour l'affichage, dans le système d'unités choisi. */
 export function formatLength(meters: number, unitSystem: UnitSystem): string {
   if (unitSystem === 'metric') {
-    if (Math.abs(meters) < 1) return `${formatNumber(meters * 100, 0)}\u00A0cm`;
+    if (meters !== 0 && Math.abs(meters) < 1) return `${formatNumber(meters * 100, 0)}\u00A0cm`;
     return `${formatNumber(meters, 2)}\u00A0m`;
   }
 

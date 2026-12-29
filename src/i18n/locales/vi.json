@@ -1,5 +1,10 @@
 {
   "common": {
+    "discardTitle": "Bỏ nội dung đã nhập?",
+    "discard": "Bỏ",
+    "keepEditing": "Tiếp tục nhập",
+    "share": "Chia sẻ",
+    "edit": "Sửa",
     "cancel": "Hủy",
     "save": "Lưu",
     "delete": "Xóa",
@@ -195,6 +200,7 @@
     "addButton": "Thêm"
   },
   "coursePlan": {
+    "deleteConfirmTitle": "Xóa sơ đồ này?",
     "title": "Trình chỉnh sửa sơ đồ lộ trình",
     "subtitle": "Chụp lại sơ đồ của thiết kế trưởng, vẽ lộ trình tối ưu và ghi chú các sải phi.",
     "defaultName": "Lộ trình mới",
@@ -205,7 +211,6 @@
     "undo": "Hoàn tác",
     "clear": "Xóa tất cả",
     "clearConfirmTitle": "Xóa hình vẽ và đánh dấu?",
-    "save": "Lưu",
     "share": "Chia sẻ",
     "shareErrorTitle": "Không thể chia sẻ sơ đồ.",
     "hintNoPhoto": "Chụp hoặc chọn ảnh sơ đồ lộ trình của ban tổ chức để bắt đầu.",

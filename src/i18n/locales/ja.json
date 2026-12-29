@@ -1,5 +1,10 @@
 {
   "common": {
+    "discardTitle": "入力内容を破棄しますか？",
+    "discard": "破棄",
+    "keepEditing": "編集を続ける",
+    "share": "共有",
+    "edit": "編集",
     "cancel": "キャンセル",
     "save": "保存",
     "delete": "削除",
@@ -195,6 +200,7 @@
     "addButton": "追加"
   },
   "coursePlan": {
+    "deleteConfirmTitle": "この経路図を削除しますか？",
     "title": "経路図エディター",
     "subtitle": "コースデザイナーの経路図を撮影し、走行ラインと完歩数を書き込みます。",
     "defaultName": "新しい経路図",
@@ -205,7 +211,6 @@
     "undo": "元に戻す",
     "clear": "すべて消去",
     "clearConfirmTitle": "描画とマーカーを消去しますか？",
-    "save": "保存",
     "share": "共有",
     "shareErrorTitle": "経路図を共有できませんでした。",
     "hintNoPhoto": "経路図の写真を撮るか選んで開始してください。",

@@ -24,6 +24,15 @@ export function dateLisible(iso: string, langue: string): string {
   }
 }
 
+/** « 29 déc. » dans la langue : distingue les plans créés le même mois sans les nommer. */
+export function jourMois(d: Date, langue: string): string {
+  try {
+    return new Intl.DateTimeFormat(langue === 'no' ? 'nb' : langue, { day: 'numeric', month: 'short' }).format(d);
+  } catch {
+    return dateLocaleIso(d);
+  }
+}
+
 /** La date décalée de n jours (veille : -1) ; une date illisible repart d'aujourd'hui. */
 export function decalerJours(iso: string, n: number): string {
   const d = lireIso(iso) ?? new Date();

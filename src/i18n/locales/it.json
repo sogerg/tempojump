@@ -1,5 +1,10 @@
 {
   "common": {
+    "discardTitle": "Scartare ciò che hai scritto?",
+    "discard": "Scarta",
+    "keepEditing": "Continua",
+    "share": "Condividi",
+    "edit": "Modifica",
     "cancel": "Annulla",
     "save": "Salva",
     "delete": "Elimina",
@@ -198,6 +203,7 @@
     "addButton": "Aggiungi"
   },
   "coursePlan": {
+    "deleteConfirmTitle": "Eliminare questo grafico?",
     "title": "Editor grafico percorso",
     "subtitle": "Fotografa il grafico dello chef de piste, traccia la tua linea e annota i tempi di galoppo.",
     "defaultName": "Nuovo grafico",
@@ -208,7 +214,6 @@
     "undo": "Annulla",
     "clear": "Cancella tutto",
     "clearConfirmTitle": "Cancellare il disegno e gli indicatori?",
-    "save": "Salva",
     "share": "Condividi",
     "shareErrorTitle": "Impossibile condividere il grafico.",
     "hintNoPhoto": "Scatta o scegli una foto del grafico per iniziare.",

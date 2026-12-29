@@ -1,5 +1,10 @@
 {
   "common": {
+    "discardTitle": "Hylätäänkö kirjoitettu?",
+    "discard": "Hylkää",
+    "keepEditing": "Jatka muokkausta",
+    "share": "Jaa",
+    "edit": "Muokkaa",
     "cancel": "Peruuta",
     "save": "Tallenna",
     "delete": "Poista",
@@ -196,6 +201,7 @@
     "addButton": "Lisää"
   },
   "coursePlan": {
+    "deleteConfirmTitle": "Poistetaanko tämä suunnitelma?",
     "title": "Ratasuunnitelman muokkain",
     "subtitle": "Ota kuva ratapiirroksesta, piirrä ihanteellinen reittisi ja merkitse laukka-askeleet.",
     "defaultName": "Uusi ratasuunnitelma",
@@ -206,7 +212,6 @@
     "undo": "Kumoa",
     "clear": "Tyhjennä kaikki",
     "clearConfirmTitle": "Tyhjennetäänkö piirros ja merkinnät?",
-    "save": "Tallenna",
     "share": "Jaa",
     "shareErrorTitle": "Suunnitelmaa ei voitu jakaa.",
     "hintNoPhoto": "Ota tai valitse kuva ratapiirroksesta aloittaaksesi.",

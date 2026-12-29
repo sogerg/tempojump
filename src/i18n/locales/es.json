@@ -1,5 +1,10 @@
 {
   "common": {
+    "discardTitle": "¿Descartar lo escrito?",
+    "discard": "Descartar",
+    "keepEditing": "Seguir editando",
+    "share": "Compartir",
+    "edit": "Editar",
     "cancel": "Cancelar",
     "save": "Guardar",
     "delete": "Eliminar",
@@ -198,6 +203,7 @@
     "addButton": "Añadir"
   },
   "coursePlan": {
+    "deleteConfirmTitle": "¿Eliminar este croquis?",
     "title": "Editor de croquis",
     "subtitle": "Fotografía el croquis del jefe de pista, dibuja tu trazado y anota los trancos.",
     "defaultName": "Nuevo croquis",
@@ -208,7 +214,6 @@
     "undo": "Deshacer",
     "clear": "Borrar todo",
     "clearConfirmTitle": "¿Borrar el trazado y las marcas?",
-    "save": "Guardar",
     "share": "Compartir",
     "shareErrorTitle": "No se pudo compartir el croquis.",
     "hintNoPhoto": "Haz o elige una foto del croquis para empezar.",

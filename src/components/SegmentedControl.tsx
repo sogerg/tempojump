@@ -95,5 +95,6 @@ const styles = StyleSheet.create({
     fontSize: 13,
     fontWeight: '500',
     flexShrink: 1,
+    textAlign: 'center',
   },
 });

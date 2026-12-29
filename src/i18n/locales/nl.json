@@ -1,5 +1,10 @@
 {
   "common": {
+    "discardTitle": "Invoer weggooien?",
+    "discard": "Weggooien",
+    "keepEditing": "Verder bewerken",
+    "share": "Delen",
+    "edit": "Bewerken",
     "cancel": "Annuleren",
     "save": "Opslaan",
     "delete": "Verwijderen",
@@ -196,6 +201,7 @@
     "addButton": "Toevoegen"
   },
   "coursePlan": {
+    "deleteConfirmTitle": "Dit plan verwijderen?",
     "title": "Parcours editor",
     "subtitle": "Fotografeer de parcoursbouwschets, teken je ideale lijn en noteer de galopsprongen.",
     "defaultName": "Nieuw parcours",
@@ -206,7 +212,6 @@
     "undo": "Ongedaan maken",
     "clear": "Alles wissen",
     "clearConfirmTitle": "Tekening en markeringen wissen?",
-    "save": "Opslaan",
     "share": "Delen",
     "shareErrorTitle": "Kon het parcours niet delen.",
     "hintNoPhoto": "Maak of kies een foto van de schets om te beginnen.",

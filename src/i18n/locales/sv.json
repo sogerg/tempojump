@@ -1,5 +1,10 @@
 {
   "common": {
+    "discardTitle": "Kasta det du har skrivit?",
+    "discard": "Kasta",
+    "keepEditing": "Fortsätt",
+    "share": "Dela",
+    "edit": "Redigera",
     "cancel": "Avbryt",
     "save": "Spara",
     "delete": "Ta bort",
@@ -196,6 +201,7 @@
     "addButton": "Lägg till"
   },
   "coursePlan": {
+    "deleteConfirmTitle": "Ta bort den här skissen?",
     "title": "Banskiss-editor",
     "subtitle": "Fota banskissen, rita din ridväg och notera dina galoppsprång.",
     "defaultName": "Ny banskiss",
@@ -206,7 +212,6 @@
     "undo": "Ångra",
     "clear": "Rensa allt",
     "clearConfirmTitle": "Rensa ritning och markörer?",
-    "save": "Spara",
     "share": "Dela",
     "shareErrorTitle": "Det gick inte att dela banskissen.",
     "hintNoPhoto": "Ta eller välj ett foto av banskissen för att komma igång.",

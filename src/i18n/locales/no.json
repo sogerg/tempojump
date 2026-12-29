@@ -1,5 +1,10 @@
 {
   "common": {
+    "discardTitle": "Forkaste det du har skrevet?",
+    "discard": "Forkast",
+    "keepEditing": "Fortsett",
+    "share": "Del",
+    "edit": "Rediger",
     "cancel": "Avbryt",
     "save": "Lagre",
     "delete": "Slett",
@@ -196,6 +201,7 @@
     "addButton": "Legg til"
   },
   "coursePlan": {
+    "deleteConfirmTitle": "Slette denne skissen?",
     "title": "Baneskisse-editor",
     "subtitle": "Fotografer planen, tegn din ideelle linje og noter galoppsprangene.",
     "defaultName": "Ny baneskisse",
@@ -206,7 +212,6 @@
     "undo": "Angre",
     "clear": "Fjern alt",
     "clearConfirmTitle": "Fjerne tegning og markører?",
-    "save": "Lagre",
     "share": "Del",
     "shareErrorTitle": "Kunne ikke dele baneskissen.",
     "hintNoPhoto": "Ta eller velg et bilde av baneskissen for å komme i gang.",

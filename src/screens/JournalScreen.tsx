@@ -1,6 +1,6 @@
 import React, { useCallback, useState, useRef } from 'react';
 import { useFocusEffect } from '@react-navigation/native';
-import { Alert, I18nManager, Share, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { Alert, I18nManager, ScrollView, Share, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { Defilement, ChampTexte } from '../components/Defilement';
 import { useTranslation } from 'react-i18next';
 import * as ImagePicker from 'expo-image-picker';
@@ -33,6 +33,7 @@ export function JournalScreen() {
   const [isAdding, setIsAdding] = useState(false);
   const [editingId, setEditingId] = useState<string | null>(null);
   const enregistrement = useRef(false);
+  const page = useRef<ScrollView>(null);
 
   const [name, setName] = useState('');
   const [date, setDate] = useState(() => dateLocaleIso());
@@ -69,7 +70,36 @@ export function JournalScreen() {
     setImprovement(entry.improvement ?? '');
     setNotes(entry.notes ?? '');
     setVideoUri(entry.videoUri ?? null);
+    ouvrirFormulaire();
+  };
+
+  // Le formulaire prend la place de la liste : dessous, il s'ouvrait hors de vue dès quelques séances.
+  const ouvrirFormulaire = () => {
     setIsAdding(true);
+    page.current?.scrollTo({ y: 0, animated: false });
+  };
+
+  const fermerFormulaire = () => {
+    resetForm();
+    setIsAdding(false);
+  };
+
+  const annuler = () => {
+    const avant = entries.find((e) => e.id === editingId);
+    const memes = [
+      [name, avant?.name],
+      [ranking, avant?.ranking],
+      [feeling, avant?.feeling],
+      [improvement, avant?.improvement],
+      [notes, avant?.notes],
+      [videoUri, avant?.videoUri],
+      [date, avant?.date ?? date],
+    ].every(([a, b]) => (a ?? '') === (b ?? ''));
+    if (memes) return fermerFormulaire();
+    Alert.alert(t('common.discardTitle'), '', [
+      { text: t('common.keepEditing'), style: 'cancel' },
+      { text: t('common.discard'), style: 'destructive', onPress: fermerFormulaire },
+    ]);
   };
 
   const handleShareEntry = async (entry: JournalEntry) => {
@@ -148,8 +178,7 @@ export function JournalScreen() {
     setEntries(next);
     // Avis in-app : une nouvelle séance notée au carnet (pas une simple retouche).
     if (!editingId) onSessionLogged();
-    resetForm();
-    setIsAdding(false);
+    fermerFormulaire();
   };
 
   const handleDeleteEntry = (id: string) => {
@@ -170,10 +199,20 @@ export function JournalScreen() {
   return (
     <View style={{ flex: 1, backgroundColor: colors.background }}>
       <ScreenWatermark />
-      <Defilement contentContainerStyle={styles.content}>
-      <IntroCard title={t('journal.title')} subtitle={t('journal.subtitle')} />
+      <Defilement ref={page} contentContainerStyle={styles.content}>
+      {isAdding ? null : <IntroCard title={t('journal.title')} subtitle={t('journal.subtitle')} />}
+      {isAdding ? null : (
+        <TouchableOpacity
+          style={[styles.primaryButton, styles.addButton, { backgroundColor: colors.primary }]}
+          onPress={ouvrirFormulaire}
+          accessibilityRole="button"
+        >
+          <Plus size={18} color={colors.iconOnPrimary} />
+          <Text style={{ color: colors.primaryText, fontWeight: '700', fontSize: 16 }}>{t('journal.addEntry')}</Text>
+        </TouchableOpacity>
+      )}
 
-      {entries.map((entry) => (
+      {(isAdding ? [] : entries).map((entry) => (
         <View key={entry.id} style={[styles.entryCard, { borderColor: colors.border, backgroundColor: colors.surface }]}>
           <View style={styles.entryHeader}>
             <View style={{ flex: 1 }}>
@@ -181,14 +220,14 @@ export function JournalScreen() {
               <Text style={[styles.entryDate, { color: colors.textMuted }]}>{dateLisible(entry.date, i18n.language)}</Text>
             </View>
             <View style={styles.entryActions}>
-              <TouchableOpacity onPress={() => handleShareEntry(entry)} style={styles.entryActionButton}>
-                <Share2 size={15} color={colors.accentGold} />
+              <TouchableOpacity onPress={() => handleShareEntry(entry)} style={styles.entryActionButton} accessibilityRole="button" accessibilityLabel={t('common.share')}>
+                <Share2 size={19} color={colors.accentGold} />
               </TouchableOpacity>
-              <TouchableOpacity onPress={() => handleEditEntry(entry)} style={styles.entryActionButton}>
-                <Pencil size={15} color={colors.accentGold} />
+              <TouchableOpacity onPress={() => handleEditEntry(entry)} style={styles.entryActionButton} accessibilityRole="button" accessibilityLabel={t('common.edit')}>
+                <Pencil size={19} color={colors.accentGold} />
               </TouchableOpacity>
-              <TouchableOpacity onPress={() => handleDeleteEntry(entry.id)} style={styles.entryActionButton}>
-                <Trash2 size={15} color={colors.danger} />
+              <TouchableOpacity onPress={() => handleDeleteEntry(entry.id)} style={styles.entryActionButton} accessibilityRole="button" accessibilityLabel={t('common.delete')}>
+                <Trash2 size={19} color={colors.danger} />
               </TouchableOpacity>
             </View>
           </View>
@@ -221,12 +260,12 @@ export function JournalScreen() {
 
       {isAdding ? (
         <View style={styles.form}>
+          <Text style={[styles.etiquette, { color: colors.textMuted }]}>{t('journal.nameLabel')}</Text>
           <ChampTexte
             style={[styles.input, { borderColor: colors.border, color: colors.text }]}
             value={name}
             onChangeText={setName}
-            placeholder={t('journal.nameLabel')}
-            placeholderTextColor={colors.placeholder}
+            accessibilityLabel={t('journal.nameLabel')}
           />
           {/* Date en toutes lettres + veille / lendemain (plus de saisie libre en AAAA-MM-JJ, S24 17/10/2026). */}
           <View style={[styles.input, styles.dateRow, { borderColor: colors.border }]}>
@@ -238,35 +277,35 @@ export function JournalScreen() {
               {I18nManager.isRTL ? <ChevronLeft size={22} color={colors.accentGold} /> : <ChevronRight size={22} color={colors.accentGold} />}
             </TouchableOpacity>
           </View>
+          <Text style={[styles.etiquette, { color: colors.textMuted }]}>{t('journal.rankingLabel')}</Text>
           <ChampTexte
             style={[styles.input, { borderColor: colors.border, color: colors.text }]}
             value={ranking}
             onChangeText={setRanking}
-            placeholder={t('journal.rankingLabel')}
-            placeholderTextColor={colors.placeholder}
+            accessibilityLabel={t('journal.rankingLabel')}
           />
+          <Text style={[styles.etiquette, { color: colors.textMuted }]}>{t('journal.feelingLabel')}</Text>
           <ChampTexte
             style={[styles.input, styles.notesInput, { borderColor: colors.border, color: colors.text }]}
             value={feeling}
             onChangeText={setFeeling}
-            placeholder={t('journal.feelingLabel')}
-            placeholderTextColor={colors.placeholder}
+            accessibilityLabel={t('journal.feelingLabel')}
             multiline
           />
+          <Text style={[styles.etiquette, { color: colors.textMuted }]}>{t('journal.improvementLabel')}</Text>
           <ChampTexte
             style={[styles.input, styles.notesInput, { borderColor: colors.border, color: colors.text }]}
             value={improvement}
             onChangeText={setImprovement}
-            placeholder={t('journal.improvementLabel')}
-            placeholderTextColor={colors.placeholder}
+            accessibilityLabel={t('journal.improvementLabel')}
             multiline
           />
+          <Text style={[styles.etiquette, { color: colors.textMuted }]}>{t('journal.notesLabel')}</Text>
           <ChampTexte
             style={[styles.input, styles.notesInput, { borderColor: colors.border, color: colors.text }]}
             value={notes}
             onChangeText={setNotes}
-            placeholder={t('journal.notesLabel')}
-            placeholderTextColor={colors.placeholder}
+            accessibilityLabel={t('journal.notesLabel')}
             multiline
           />
 
@@ -286,7 +325,19 @@ export function JournalScreen() {
               <Text style={{ color: colors.text, fontWeight: '600' }}>{t('journal.pickVideo')}</Text>
             </TouchableOpacity>
           </View>
-          {videoUri ? <Text style={{ color: colors.textMuted, marginTop: 6 }}>{t('journal.videoAttached')}</Text> : null}
+          {videoUri ? (
+            <View style={styles.videoJointe}>
+              <Text style={{ color: colors.textMuted, flex: 1 }}>{t('journal.videoAttached')}</Text>
+              <TouchableOpacity
+                onPress={() => setVideoUri(null)}
+                style={styles.entryActionButton}
+                accessibilityRole="button"
+                accessibilityLabel={t('common.delete')}
+              >
+                <Trash2 size={19} color={colors.danger} />
+              </TouchableOpacity>
+            </View>
+          ) : null}
 
           <TouchableOpacity style={[styles.primaryButton, { backgroundColor: colors.primary }]} onPress={handleSaveEntry}>
             <Save size={16} color={colors.iconOnPrimary} />
@@ -294,21 +345,13 @@ export function JournalScreen() {
           </TouchableOpacity>
           <TouchableOpacity
             style={[styles.primaryButton, { backgroundColor: colors.segmentBackground }]}
-            onPress={() => {
-              resetForm();
-              setIsAdding(false);
-            }}
+            onPress={annuler}
           >
             <X size={16} color={colors.accentGold} />
             <Text style={{ color: colors.text, fontWeight: '700' }}>{t('common.cancel')}</Text>
           </TouchableOpacity>
         </View>
-      ) : (
-        <TouchableOpacity style={[styles.primaryButton, { backgroundColor: colors.primary }]} onPress={() => setIsAdding(true)}>
-          <Plus size={16} color={colors.iconOnPrimary} />
-          <Text style={{ color: colors.primaryText, fontWeight: '700' }}>{t('journal.addEntry')}</Text>
-        </TouchableOpacity>
-      )}
+      ) : null}
       </Defilement>
     </View>
   );
@@ -330,11 +373,11 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   entryName: {
-    fontSize: 15,
+    fontSize: 17,
     fontWeight: '700',
   },
   entryDate: {
-    fontSize: 12,
+    fontSize: 13,
     marginTop: 2,
   },
   videoWrapper: {
@@ -347,9 +390,10 @@ const styles = StyleSheet.create({
     width: '100%',
     height: '100%',
   },
-  form: {
-    marginTop: 10,
-  },
+  form: {},
+  etiquette: { fontSize: 13, fontWeight: '600', marginBottom: 5, marginStart: 2 },
+  videoJointe: { flexDirection: 'row', alignItems: 'center', marginTop: 6 },
+  addButton: { marginTop: 0, marginBottom: 18, paddingVertical: 16 },
   dateRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
   dateText: { flex: 1, textAlign: 'center', fontSize: 16 },
   input: {
@@ -389,9 +433,9 @@ const styles = StyleSheet.create({
   entryActions: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 4,
+    marginEnd: -8,
   },
   entryActionButton: {
-    padding: 8,
+    padding: 11,
   },
 });

@@ -1,5 +1,10 @@
 {
   "common": {
+    "discardTitle": "Descartar o que foi escrito?",
+    "discard": "Descartar",
+    "keepEditing": "Continuar",
+    "share": "Compartilhar",
+    "edit": "Editar",
     "cancel": "Cancelar",
     "save": "Salvar",
     "delete": "Excluir",
@@ -198,6 +203,7 @@
     "addButton": "Adicionar"
   },
   "coursePlan": {
+    "deleteConfirmTitle": "Excluir este croqui?",
     "title": "Editor de croqui do percurso",
     "subtitle": "Fotografa o croqui do chefe de pista, desenha a tua linha ideal e anota os lances.",
     "defaultName": "Novo percurso",
@@ -208,7 +214,6 @@
     "undo": "Anular",
     "clear": "Limpar tudo",
     "clearConfirmTitle": "Apagar o desenho e os marcadores?",
-    "save": "Salvar",
     "share": "Compartilhar",
     "shareErrorTitle": "Não foi possível compartilhar o percurso.",
     "hintNoPhoto": "Tira ou escolhe uma foto do croqui para começar.",

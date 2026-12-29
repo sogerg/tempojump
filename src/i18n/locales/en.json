@@ -1,5 +1,10 @@
 {
   "common": {
+    "discardTitle": "Discard this entry?",
+    "discard": "Discard",
+    "keepEditing": "Keep editing",
+    "share": "Share",
+    "edit": "Edit",
     "cancel": "Cancel",
     "save": "Save",
     "delete": "Delete",
@@ -196,6 +201,7 @@
     }
   },
   "coursePlan": {
+    "deleteConfirmTitle": "Delete this plan?",
     "title": "Course plan editor",
     "subtitle": "Photograph the plan, trace your ideal path and annotate the strides.",
     "defaultName": "New plan",
@@ -206,7 +212,6 @@
     "undo": "Undo",
     "clear": "Clear all",
     "clearConfirmTitle": "Clear the drawing and markers?",
-    "save": "Save",
     "share": "Share",
     "shareErrorTitle": "Could not share the plan.",
     "hintNoPhoto": "Take or choose a photo of the plan to get started.",

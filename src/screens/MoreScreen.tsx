@@ -1,44 +1,51 @@
 import React from 'react';
-import { ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { I18nManager, ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { useNavigation } from '@react-navigation/native';
 import { useSettings } from '../context/SettingsContext';
 import { FONTS } from '../constants/typography';
 import { ScreenWatermark } from '../components/ScreenWatermark';
-import { AlarmClock, Expand, Footprints, Map } from 'lucide-react-native';
+import { ChevronLeft, ChevronRight, Footprints, Map, Ruler, Timer } from 'lucide-react-native';
 
 const MENU_ITEMS: {
   route: string;
   labelKey: string;
+  descriptionKey: string;
   icon: React.ComponentType<{ size?: number; color?: string }>;
 }[] = [
-  { route: 'RecoList', labelKey: 'nav.recos', icon: Footprints },
-  { route: 'CoursePlan', labelKey: 'nav.coursePlan', icon: Map },
-  { route: 'Metronome', labelKey: 'nav.metronome', icon: AlarmClock },
-  { route: 'Exercices', labelKey: 'nav.exercises', icon: Expand },
+  { route: 'RecoList', labelKey: 'nav.recos', descriptionKey: 'reco.listSubtitle', icon: Footprints },
+  { route: 'CoursePlan', labelKey: 'nav.coursePlan', descriptionKey: 'coursePlan.subtitle', icon: Map },
+  { route: 'Metronome', labelKey: 'nav.metronome', descriptionKey: 'metronome.subtitle', icon: Timer },
+  { route: 'Exercices', labelKey: 'nav.exercises', descriptionKey: 'exercises.subtitle', icon: Ruler },
 ];
 
 export function MoreScreen() {
   const { t } = useTranslation();
   const { colors } = useSettings();
   const navigation = useNavigation();
+  const Suite = I18nManager.isRTL ? ChevronLeft : ChevronRight;
 
   return (
     <View style={{ flex: 1, backgroundColor: colors.background }}>
       <ScreenWatermark />
       <ScrollView contentContainerStyle={styles.content}>
-      <Text style={[styles.heading, { color: colors.text, fontFamily: FONTS.heading }]}>{t('nav.more')}</Text>
       {MENU_ITEMS.map((item) => (
         <TouchableOpacity
           key={item.route}
           style={[styles.row, { borderColor: colors.cardBorder, backgroundColor: colors.surface }]}
+          accessibilityRole="button"
           onPress={() => navigation.navigate(item.route as never)}
         >
           <View style={styles.rowLeft}>
-            <item.icon size={20} color={colors.accentGold} />
-            <Text style={[styles.rowText, { color: colors.text }]}>{t(item.labelKey)}</Text>
+            <View style={[styles.pastille, { backgroundColor: colors.segmentBackground, borderColor: colors.cardBorder }]}>
+              <item.icon size={24} color={colors.accentGold} />
+            </View>
+            <View style={{ flex: 1 }}>
+              <Text style={[styles.rowText, { color: colors.text, fontFamily: FONTS.heading }]}>{t(item.labelKey)}</Text>
+              <Text style={[styles.description, { color: colors.textMuted }]}>{t(item.descriptionKey)}</Text>
+            </View>
           </View>
-          <Text style={{ color: colors.textMuted }}>›</Text>
+          <Suite size={20} color={colors.accentGold} />
         </TouchableOpacity>
       ))}
       </ScrollView>
@@ -51,10 +58,8 @@ const styles = StyleSheet.create({
     padding: 20,
     paddingBottom: 60,
   },
-  heading: {
-    fontSize: 24,
-    marginBottom: 20,
-  },
+  pastille: { width: 48, height: 48, borderRadius: 24, borderWidth: 1, alignItems: 'center', justifyContent: 'center' },
+  description: { fontSize: 13, lineHeight: 18, marginTop: 3, textAlign: 'left' },
   row: {
     flexDirection: 'row',
     justifyContent: 'space-between',
@@ -63,15 +68,17 @@ const styles = StyleSheet.create({
     borderRadius: 14,
     paddingVertical: 16,
     paddingHorizontal: 16,
-    marginBottom: 10,
+    marginBottom: 14,
+    gap: 8,
   },
   rowLeft: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 12,
+    gap: 14,
+    flex: 1,
   },
   rowText: {
-    fontSize: 16,
-    fontWeight: '600',
+    fontSize: 19,
+    textAlign: 'left',
   },
 });

@@ -1,5 +1,10 @@
 {
   "common": {
+    "discardTitle": "Odrzucić wpisane dane?",
+    "discard": "Odrzuć",
+    "keepEditing": "Kontynuuj",
+    "share": "Udostępnij",
+    "edit": "Edytuj",
     "cancel": "Anuluj",
     "save": "Zapisz",
     "delete": "Usuń",
@@ -200,6 +205,7 @@
     "addButton": "Dodaj"
   },
   "coursePlan": {
+    "deleteConfirmTitle": "Usunąć ten plan?",
     "title": "Edytor planu parkuru",
     "subtitle": "Sfotografuj plan, zaznacz swoją idealną trasę i zapisz liczbę fouli.",
     "defaultName": "Nowy parkur",
@@ -210,7 +216,6 @@
     "undo": "Cofnij",
     "clear": "Wyczyść wszystko",
     "clearConfirmTitle": "Wyczyścić rysunek i znaczniki?",
-    "save": "Zapisz",
     "share": "Udostępnij",
     "shareErrorTitle": "Nie udało się udostępnić planu.",
     "hintNoPhoto": "Zrób lub wybierz zdjęcie planu od gospodarza toru, aby zacząć.",

@@ -1,5 +1,10 @@
 {
   "common": {
+    "discardTitle": "Eingabe verwerfen?",
+    "discard": "Verwerfen",
+    "keepEditing": "Weiter bearbeiten",
+    "share": "Teilen",
+    "edit": "Bearbeiten",
     "cancel": "Abbrechen",
     "save": "Speichern",
     "delete": "Löschen",
@@ -196,6 +201,7 @@
     "addButton": "Hinzufügen"
   },
   "coursePlan": {
+    "deleteConfirmTitle": "Diesen Plan löschen?",
     "title": "Parcoursplan-Editor",
     "subtitle": "Fotografiere den Plan, zeichne deine ideale Linie ein und notiere die Galoppsprünge.",
     "defaultName": "Neuer Plan",
@@ -206,7 +212,6 @@
     "undo": "Rückgängig",
     "clear": "Alles löschen",
     "clearConfirmTitle": "Zeichnung und Markierungen löschen?",
-    "save": "Speichern",
     "share": "Teilen",
     "shareErrorTitle": "Plan konnte nicht geteilt werden.",
     "hintNoPhoto": "Nimm ein Foto des Plans auf oder wähle eines aus, um zu beginnen.",

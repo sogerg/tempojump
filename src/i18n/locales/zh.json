@@ -1,5 +1,10 @@
 {
   "common": {
+    "discardTitle": "放弃已输入的内容？",
+    "discard": "放弃",
+    "keepEditing": "继续编辑",
+    "share": "分享",
+    "edit": "编辑",
     "cancel": "取消",
     "save": "保存",
     "delete": "删除",
@@ -195,6 +200,7 @@
     "addButton": "添加"
   },
   "coursePlan": {
+    "deleteConfirmTitle": "删除此路线图？",
     "title": "路线图编辑器",
     "subtitle": "拍摄路线设计图，画出你的行进路线并标注步数。",
     "defaultName": "新路线图",
@@ -205,7 +211,6 @@
     "undo": "撤销",
     "clear": "全部清除",
     "clearConfirmTitle": "清除绘图和标记？",
-    "save": "保存",
     "share": "分享",
     "shareErrorTitle": "无法分享路线图。",
     "hintNoPhoto": "拍摄或选择路线图照片以开始。",

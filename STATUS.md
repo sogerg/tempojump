@@ -1,5 +1,13 @@
 # Statut TempoJump
 
+## 29/12/2026 (soir) — tour sur l'émulateur, prochaine version (sans build)
+- Journal : le formulaire et « Nouvelle entrée » étaient SOUS la liste (hors de vue dès quelques séances, « Modifier » semblait ne rien
+  faire) ; il prend la place de la liste. « Annuler » demande avant d'effacer une saisie. Nom de chaque champ toujours visible ; vidéo
+  jointe retirable ; icônes plus grandes.
+- Plans : enregistrés d'eux-mêmes (photo, tracé, repères, nom) ; un « Enregistrer » oublié perdait tout. Suppression d'un plan ajoutée.
+  Nom proposé avec la date.
+- Onglet « Plus » : pastilles, titres et une ligne d'explication par outil. Vu : reco de trois obstacles → journal → plan → relancement.
+
 ## 29/12/2026 — fiche Brésil séparée (prochaine version)
 `doc/store_listings/pt-BR.md` : « TempoJump: Hipismo e Salto », vocabulaire brésilien (lances, celular). `pt.md` passe au portugais du Portugal.
 La locale pt-BR est à créer sur App Store Connect avec la prochaine version, captures comprises (reprises de pt).

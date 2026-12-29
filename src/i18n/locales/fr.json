@@ -1,5 +1,10 @@
 {
   "common": {
+    "discardTitle": "Abandonner la saisie ?",
+    "discard": "Abandonner",
+    "keepEditing": "Continuer",
+    "share": "Partager",
+    "edit": "Modifier",
     "cancel": "Annuler",
     "save": "Enregistrer",
     "delete": "Supprimer",
@@ -198,6 +203,7 @@
     }
   },
   "coursePlan": {
+    "deleteConfirmTitle": "Supprimer ce plan ?",
     "title": "Éditeur de plan de parcours",
     "subtitle": "Photographie le plan, trace ton tracé idéal et annote les foulées.",
     "defaultName": "Nouveau plan",
@@ -208,7 +214,6 @@
     "undo": "Annuler",
     "clear": "Tout effacer",
     "clearConfirmTitle": "Effacer le dessin et les repères ?",
-    "save": "Enregistrer",
     "share": "Partager",
     "shareErrorTitle": "Impossible de partager le plan.",
     "hintNoPhoto": "Prends ou choisis une photo du plan pour commencer.",

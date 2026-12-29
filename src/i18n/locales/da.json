@@ -1,5 +1,10 @@
 {
   "common": {
+    "discardTitle": "Kassér det indtastede?",
+    "discard": "Kassér",
+    "keepEditing": "Fortsæt",
+    "share": "Del",
+    "edit": "Rediger",
     "cancel": "Annuller",
     "save": "Gem",
     "delete": "Slet",
@@ -196,6 +201,7 @@
     "addButton": "Tilføj"
   },
   "coursePlan": {
+    "deleteConfirmTitle": "Slet denne skitse?",
     "title": "Baneskitse-editor",
     "subtitle": "Tag et billede af banebyggerens skitse, tegn din ideelle linje og noter dine galopspring.",
     "defaultName": "Ny baneskitse",
@@ -206,7 +212,6 @@
     "undo": "Fortryd",
     "clear": "Ryd alt",
     "clearConfirmTitle": "Ryd tegning og markører?",
-    "save": "Gem",
     "share": "Del",
     "shareErrorTitle": "Kunne ikke dele baneskitsen.",
     "hintNoPhoto": "Tag eller vælg et billede af baneskitsen for at komme i gang.",

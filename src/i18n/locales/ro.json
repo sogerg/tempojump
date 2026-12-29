@@ -1,5 +1,10 @@
 {
   "common": {
+    "discardTitle": "Renunți la ce ai scris?",
+    "discard": "Renunță",
+    "keepEditing": "Continuă",
+    "share": "Distribuie",
+    "edit": "Modifică",
     "cancel": "Anulează",
     "save": "Salvează",
     "delete": "Șterge",
@@ -198,6 +203,7 @@
     "addButton": "Adaugă"
   },
   "coursePlan": {
+    "deleteConfirmTitle": "Ștergi această schiță?",
     "title": "Editor schiță parcurs",
     "subtitle": "Fotografiază schița de la șeful de pistă, desenează-ți trasa ideală și notează fuleele.",
     "defaultName": "Parcurs nou",
@@ -208,7 +214,6 @@
     "undo": "Anulează",
     "clear": "Șterge tot",
     "clearConfirmTitle": "Ștergi desenul și marcajele?",
-    "save": "Salvează",
     "share": "Distribuie",
     "shareErrorTitle": "Nu s-a putut distribui schița.",
     "hintNoPhoto": "Fă sau alege o fotografie a schiței pentru a începe.",

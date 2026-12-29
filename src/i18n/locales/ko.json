@@ -1,5 +1,10 @@
 {
   "common": {
+    "discardTitle": "입력한 내용을 버릴까요?",
+    "discard": "버리기",
+    "keepEditing": "계속 작성",
+    "share": "공유",
+    "edit": "수정",
     "cancel": "취소",
     "save": "저장",
     "delete": "삭제",
@@ -195,6 +200,7 @@
     "addButton": "추가"
   },
   "coursePlan": {
+    "deleteConfirmTitle": "이 배치도를 삭제할까요?",
     "title": "코스 배치도 편집기",
     "subtitle": "코스 디자이너의 코스도를 촬영하고, 나만의 주행 경로를 그리며 완보 수를 기록하세요.",
     "defaultName": "새 코스도",
@@ -205,7 +211,6 @@
     "undo": "실행 취소",
     "clear": "모두 지우기",
     "clearConfirmTitle": "경로 및 마커를 지으시겠습니까?",
-    "save": "저장",
     "share": "공유",
     "shareErrorTitle": "도면을 공유할 수 없습니다.",
     "hintNoPhoto": "시작하려면 코스 배치도 사진을 촬영하거나 선택하세요.",

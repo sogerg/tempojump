@@ -1,5 +1,10 @@
 {
   "common": {
+    "discardTitle": "Elveted a beírtakat?",
+    "discard": "Elvetés",
+    "keepEditing": "Folytatás",
+    "share": "Megosztás",
+    "edit": "Szerkesztés",
     "cancel": "Mégse",
     "save": "Mentés",
     "delete": "Törlés",
@@ -196,6 +201,7 @@
     "addButton": "Hozzáadás"
   },
   "coursePlan": {
+    "deleteConfirmTitle": "Törlöd ezt a pályarajzot?",
     "title": "Pályarajz szerkesztő",
     "subtitle": "Fényképezd le a pályaépítő rajzát, rajzold be az ideális vonalvezetést és jegyezd fel a vágtaugrásokat.",
     "defaultName": "Új pályarajz",
@@ -206,7 +212,6 @@
     "undo": "Visszavonás",
     "clear": "Összes törlése",
     "clearConfirmTitle": "Törlöd a rajzot és a jelölőket?",
-    "save": "Mentés",
     "share": "Megosztás",
     "shareErrorTitle": "A pályarajzot nem sikerült megosztani.",
     "hintNoPhoto": "Készíts vagy válassz egy fényképet a pályarajzról a kezdéshez.",
