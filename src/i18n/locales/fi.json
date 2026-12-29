@@ -3,7 +3,11 @@
     "cancel": "Peruuta",
     "save": "Tallenna",
     "delete": "Poista",
-    "close": "Sulje"
+    "close": "Sulje",
+    "saveFailed": "Tallennus epäonnistui. Puhelimen vapaa tila ei ehkä riitä.",
+    "loadFailed": "Tietoja ei voitu lukea. Mitään ei ole poistettu.",
+    "retry": "Yritä uudelleen",
+    "photoDenied": "Pääsy kameraan tai kuviin on estetty. Sen voi sallia puhelimen asetuksissa."
   },
   "paywall": {
     "title": "TempoJump Pro",

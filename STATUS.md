@@ -1,5 +1,12 @@
 # Statut TempoJump
 
+## 29/12/2026 — Relecture « données jamais perdues » (`master`, sans build)
+
+La 1.1.1 en vente a ces défauts. Corrigés : lecture ratée = montures, séances et plans affichés vides, puis écrasés au premier
+ajout (écran « Réessayer », `GardeStockage`) ; contenu abîmé mis de côté ; écritures ratées jamais dites ; écritures croisées ;
+double appui = séance notée deux fois ; accès photo refusé ou vidéo non copiée : rien ne se passait ; police illisible = page vide.
+Textes en 25 langues, 193 tests. **À voir à l'écran avant le build** : journal (ajout, vidéo), plan, reco → carnet, arabe.
+
 ## 14/12/2026 — ✅ 1.1.1 build 22 VALIDÉE le jour même, en vente (soumission c6049f1d ; fusionnée dans `master`, tag v1.1.1)
 
 - **Fiche** : ASO des 29 locales envoyé (« calcul » en fr-FR) ; captures ajoutées en en-GB, en-AU, es-MX et fr-CA,

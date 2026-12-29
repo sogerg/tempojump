@@ -3,7 +3,11 @@
     "cancel": "Cancel",
     "save": "Save",
     "delete": "Delete",
-    "close": "Close"
+    "close": "Close",
+    "saveFailed": "Saving failed. Your phone may be running out of space.",
+    "loadFailed": "Your data could not be read. Nothing has been erased.",
+    "retry": "Try again",
+    "photoDenied": "Access to the camera or photos is denied. You can allow it in your phone settings."
   },
   "paywall": {
     "title": "TempoJump Pro",

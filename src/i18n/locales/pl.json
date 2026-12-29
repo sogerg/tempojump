@@ -3,7 +3,11 @@
     "cancel": "Anuluj",
     "save": "Zapisz",
     "delete": "Usuń",
-    "close": "Zamknij"
+    "close": "Zamknij",
+    "saveFailed": "Zapis nie powiódł się. W telefonie może brakować wolnego miejsca.",
+    "loadFailed": "Nie udało się odczytać danych. Nic nie zostało usunięte.",
+    "retry": "Spróbuj ponownie",
+    "photoDenied": "Brak dostępu do aparatu lub zdjęć. Można na niego zezwolić w ustawieniach telefonu."
   },
   "paywall": {
     "title": "TempoJump Pro",

@@ -3,7 +3,11 @@
     "cancel": "Annuler",
     "save": "Enregistrer",
     "delete": "Supprimer",
-    "close": "Fermer"
+    "close": "Fermer",
+    "saveFailed": "L'enregistrement a échoué. L'espace libre du téléphone est peut-être insuffisant.",
+    "loadFailed": "Les données n'ont pas pu être lues. Rien n'est effacé.",
+    "retry": "Réessayer",
+    "photoDenied": "L'accès à l'appareil photo ou aux photos est refusé. Il s'autorise dans les réglages du téléphone."
   },
   "paywall": {
     "title": "TempoJump Pro",

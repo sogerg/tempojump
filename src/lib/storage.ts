@@ -5,6 +5,7 @@ import { CoursePlan, CustomChecklistItem, Horse, HorseChecklistData, JournalEntr
 import { UnitSystem } from './units';
 import { RatingPromptState, parseRatingPromptState } from './ratingPrompt';
 import { CourseWalk, parseCourseWalks } from './reco';
+import { ecrireJson, ecrireTexte, enFile, lireJson, lireTexte } from './stockageSur';
 
 const HORSES_KEY = '@cavalier/horses';
 const RIDER_STEP_LENGTH_KEY = '@cavalier/riderStepLength';
@@ -21,25 +22,24 @@ const RATING_PROMPT_KEY = '@cavalier/ratingPrompt';
 const COURSE_WALKS_KEY = '@cavalier/courseWalks';
 
 export async function loadHorses(): Promise<Horse[]> {
-  const raw = dossierActuel(await AsyncStorage.getItem(HORSES_KEY));
-  return raw ? (JSON.parse(raw) as Horse[]) : [];
+  return lireJson<Horse[]>(HORSES_KEY, [], dossierActuel);
 }
 
 export async function saveHorses(horses: Horse[]): Promise<void> {
-  await AsyncStorage.setItem(HORSES_KEY, JSON.stringify(horses));
+  await ecrireJson(HORSES_KEY, horses);
 }
 
 export async function loadRiderStepLength(): Promise<number | null> {
-  const raw = await AsyncStorage.getItem(RIDER_STEP_LENGTH_KEY);
+  const raw = await lireTexte(RIDER_STEP_LENGTH_KEY);
   return raw ? Number(raw) : null;
 }
 
 export async function saveRiderStepLength(stepLength: number): Promise<void> {
-  await AsyncStorage.setItem(RIDER_STEP_LENGTH_KEY, String(stepLength));
+  await ecrireTexte(RIDER_STEP_LENGTH_KEY, String(stepLength));
 }
 
 export async function loadSelectedHorseId(): Promise<string | null> {
-  return AsyncStorage.getItem(SELECTED_HORSE_KEY);
+  return lireTexte(SELECTED_HORSE_KEY);
 }
 
 export async function saveSelectedHorseId(id: string | null): Promise<void> {
@@ -77,31 +77,28 @@ export async function saveDarkMode(value: boolean): Promise<void> {
 }
 
 export async function loadChecklistState(): Promise<Record<string, boolean>> {
-  const raw = await AsyncStorage.getItem(CHECKLIST_STATE_KEY);
-  return raw ? (JSON.parse(raw) as Record<string, boolean>) : {};
+  return lireJson<Record<string, boolean>>(CHECKLIST_STATE_KEY, {});
 }
 
 export async function saveChecklistState(state: Record<string, boolean>): Promise<void> {
-  await AsyncStorage.setItem(CHECKLIST_STATE_KEY, JSON.stringify(state));
+  await ecrireJson(CHECKLIST_STATE_KEY, state);
 }
 
 export async function loadCustomChecklistItems(): Promise<CustomChecklistItem[]> {
-  const raw = await AsyncStorage.getItem(CUSTOM_CHECKLIST_ITEMS_KEY);
-  return raw ? (JSON.parse(raw) as CustomChecklistItem[]) : [];
+  return lireJson<CustomChecklistItem[]>(CUSTOM_CHECKLIST_ITEMS_KEY, []);
 }
 
 export async function saveCustomChecklistItems(items: CustomChecklistItem[]): Promise<void> {
-  await AsyncStorage.setItem(CUSTOM_CHECKLIST_ITEMS_KEY, JSON.stringify(items));
+  await ecrireJson(CUSTOM_CHECKLIST_ITEMS_KEY, items);
 }
 
 /** Check-lists "matériel du cheval", indexées par id de monture. */
 export async function loadHorseChecklists(): Promise<Record<string, HorseChecklistData>> {
-  const raw = await AsyncStorage.getItem(HORSE_CHECKLISTS_KEY);
-  return raw ? (JSON.parse(raw) as Record<string, HorseChecklistData>) : {};
+  return lireJson<Record<string, HorseChecklistData>>(HORSE_CHECKLISTS_KEY, {});
 }
 
 export async function saveHorseChecklists(data: Record<string, HorseChecklistData>): Promise<void> {
-  await AsyncStorage.setItem(HORSE_CHECKLISTS_KEY, JSON.stringify(data));
+  await ecrireJson(HORSE_CHECKLISTS_KEY, data);
 }
 
 /** Copie un fichier (photo/vidéo) choisi par l'utilisateur vers le stockage permanent de l'app. */
@@ -113,21 +110,19 @@ export function copyToPersistentStorage(sourceUri: string, filename: string): st
 }
 
 export async function loadCoursePlans(): Promise<CoursePlan[]> {
-  const raw = dossierActuel(await AsyncStorage.getItem(COURSE_PLANS_KEY));
-  return raw ? (JSON.parse(raw) as CoursePlan[]) : [];
+  return lireJson<CoursePlan[]>(COURSE_PLANS_KEY, [], dossierActuel);
 }
 
 export async function saveCoursePlans(plans: CoursePlan[]): Promise<void> {
-  await AsyncStorage.setItem(COURSE_PLANS_KEY, JSON.stringify(plans));
+  await ecrireJson(COURSE_PLANS_KEY, plans);
 }
 
 export async function loadJournalEntries(): Promise<JournalEntry[]> {
-  const raw = dossierActuel(await AsyncStorage.getItem(JOURNAL_ENTRIES_KEY));
-  return raw ? (JSON.parse(raw) as JournalEntry[]) : [];
+  return lireJson<JournalEntry[]>(JOURNAL_ENTRIES_KEY, [], dossierActuel);
 }
 
 export async function saveJournalEntries(entries: JournalEntry[]): Promise<void> {
-  await AsyncStorage.setItem(JOURNAL_ENTRIES_KEY, JSON.stringify(entries));
+  await ecrireJson(JOURNAL_ENTRIES_KEY, entries);
 }
 
 export async function loadRatingPromptState(): Promise<RatingPromptState> {
@@ -135,30 +130,34 @@ export async function loadRatingPromptState(): Promise<RatingPromptState> {
 }
 
 export async function saveRatingPromptState(state: RatingPromptState): Promise<void> {
-  await AsyncStorage.setItem(RATING_PROMPT_KEY, JSON.stringify(state));
+  await ecrireJson(RATING_PROMPT_KEY, state);
 }
 
 /** Recos en marchant (1.1). Absent sur un téléphone venu de la 1.0.x : liste vide. */
 export async function loadCourseWalks(): Promise<CourseWalk[]> {
-  return parseCourseWalks(await AsyncStorage.getItem(COURSE_WALKS_KEY));
+  const lues = await lireJson<unknown[]>(COURSE_WALKS_KEY, []);
+  return parseCourseWalks(JSON.stringify(lues));
 }
 
 export async function saveCourseWalks(walks: CourseWalk[]): Promise<void> {
-  await AsyncStorage.setItem(COURSE_WALKS_KEY, JSON.stringify(walks));
+  await ecrireJson(COURSE_WALKS_KEY, walks);
 }
 
 /** Ajoute ou remplace une reco (même id), en tête de liste ; rend la liste enregistrée. */
 export async function upsertCourseWalk(walk: CourseWalk): Promise<CourseWalk[]> {
-  const walks = await loadCourseWalks();
-  const next = [walk, ...walks.filter((w) => w.id !== walk.id)];
-  await saveCourseWalks(next);
-  return next;
+  return enFile(async () => {
+    const next = [walk, ...(await loadCourseWalks()).filter((w) => w.id !== walk.id)];
+    await ecrireTexte(COURSE_WALKS_KEY, JSON.stringify(next));
+    return next;
+  });
 }
 
 export async function deleteCourseWalk(id: string): Promise<CourseWalk[]> {
-  const next = (await loadCourseWalks()).filter((w) => w.id !== id);
-  await saveCourseWalks(next);
-  return next;
+  return enFile(async () => {
+    const next = (await loadCourseWalks()).filter((w) => w.id !== id);
+    await ecrireTexte(COURSE_WALKS_KEY, JSON.stringify(next));
+    return next;
+  });
 }
 
 /** Vrai si le cavalier a déjà enregistré un pas étalonné (sinon l'app part de 1 m par défaut). */

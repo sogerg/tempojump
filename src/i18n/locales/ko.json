@@ -3,7 +3,11 @@
     "cancel": "취소",
     "save": "저장",
     "delete": "삭제",
-    "close": "닫기"
+    "close": "닫기",
+    "saveFailed": "저장하지 못했습니다. 휴대전화의 여유 공간이 부족할 수 있습니다.",
+    "loadFailed": "데이터를 읽지 못했습니다. 삭제된 데이터는 없습니다.",
+    "retry": "다시 시도",
+    "photoDenied": "카메라 또는 사진 접근이 거부되었습니다. 휴대전화 설정에서 허용할 수 있습니다."
   },
   "paywall": {
     "title": "TempoJump Pro",

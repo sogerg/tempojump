@@ -1,4 +1,4 @@
-import React, { useCallback, useState } from 'react';
+import React, { useCallback, useState, useRef } from 'react';
 import { useFocusEffect } from '@react-navigation/native';
 import { Alert, I18nManager, Share, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { Defilement, ChampTexte } from '../components/Defilement';
@@ -32,6 +32,7 @@ export function JournalScreen() {
   const [entries, setEntries] = useState<JournalEntry[]>([]);
   const [isAdding, setIsAdding] = useState(false);
   const [editingId, setEditingId] = useState<string | null>(null);
+  const enregistrement = useRef(false);
 
   const [name, setName] = useState('');
   const [date, setDate] = useState(() => dateLocaleIso());
@@ -98,7 +99,10 @@ export function JournalScreen() {
       source === 'camera'
         ? await ImagePicker.requestCameraPermissionsAsync()
         : await ImagePicker.requestMediaLibraryPermissionsAsync();
-    if (!permission.granted) return;
+    if (!permission.granted) {
+      Alert.alert(t('common.photoDenied'));
+      return;
+    }
 
     const result =
       source === 'camera'
@@ -106,9 +110,13 @@ export function JournalScreen() {
         : await ImagePicker.launchImageLibraryAsync({ mediaTypes: ['videos'] });
 
     if (result.canceled) return;
-    const persistentUri = copyToPersistentStorage(result.assets[0].uri, `journal-${generateId()}.mp4`);
-    remuxToFastStart(persistentUri);
-    setVideoUri(persistentUri);
+    try {
+      const persistentUri = copyToPersistentStorage(result.assets[0].uri, `journal-${generateId()}.mp4`);
+      remuxToFastStart(persistentUri);
+      setVideoUri(persistentUri);
+    } catch {
+      Alert.alert(t('common.saveFailed'));
+    }
   };
 
   const handleSaveEntry = async () => {
@@ -116,6 +124,9 @@ export function JournalScreen() {
       Alert.alert(t('journal.missingNameTitle'));
       return;
     }
+    // Deux appuis rapprochés notaient la séance deux fois.
+    if (enregistrement.current) return;
+    enregistrement.current = true;
     const entry: JournalEntry = {
       id: editingId ?? generateId(),
       name: name.trim(),
@@ -127,8 +138,14 @@ export function JournalScreen() {
       notes: notes.trim() || undefined,
     };
     const next = editingId ? entries.map((e) => (e.id === editingId ? entry : e)) : [entry, ...entries];
+    try {
+      await saveJournalEntries(next);
+    } catch {
+      return; // l'échec est annoncé par GardeStockage ; la saisie reste dans le formulaire
+    } finally {
+      enregistrement.current = false;
+    }
     setEntries(next);
-    await saveJournalEntries(next);
     // Avis in-app : une nouvelle séance notée au carnet (pas une simple retouche).
     if (!editingId) onSessionLogged();
     resetForm();

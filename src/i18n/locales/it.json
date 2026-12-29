@@ -3,7 +3,11 @@
     "cancel": "Annulla",
     "save": "Salva",
     "delete": "Elimina",
-    "close": "Chiudi"
+    "close": "Chiudi",
+    "saveFailed": "Salvataggio non riuscito. Lo spazio libero del telefono potrebbe non bastare.",
+    "loadFailed": "Impossibile leggere i dati. Nulla è stato cancellato.",
+    "retry": "Riprova",
+    "photoDenied": "L'accesso alla fotocamera o alle foto è negato. Si può autorizzare nelle impostazioni del telefono."
   },
   "paywall": {
     "title": "TempoJump Pro",

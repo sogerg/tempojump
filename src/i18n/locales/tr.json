@@ -3,7 +3,11 @@
     "cancel": "İptal",
     "save": "Kaydet",
     "delete": "Sil",
-    "close": "Kapat"
+    "close": "Kapat",
+    "saveFailed": "Kaydedilemedi. Telefonda yeterli boş alan olmayabilir.",
+    "loadFailed": "Veriler okunamadı. Hiçbir şey silinmedi.",
+    "retry": "Yeniden dene",
+    "photoDenied": "Kameraya veya fotoğraflara erişim reddedildi. Telefon ayarlarından izin verilebilir."
   },
   "paywall": {
     "title": "TempoJump Pro",

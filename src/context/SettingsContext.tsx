@@ -36,9 +36,10 @@ export function SettingsProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     (async () => {
       const [storedLanguage, storedUnitSystem, storedDarkMode] = await Promise.all([
-        loadLanguage(),
-        loadUnitSystem(),
-        loadDarkMode(),
+        // Réglage illisible : celui du téléphone, sans bloquer l'ouverture.
+        loadLanguage().catch(() => null),
+        loadUnitSystem().catch(() => null),
+        loadDarkMode().catch(() => null),
       ]);
 
       if (storedLanguage && SUPPORTED_LANGUAGE_CODES.includes(storedLanguage)) {

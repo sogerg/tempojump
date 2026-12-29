@@ -3,7 +3,11 @@
     "cancel": "Zrušit",
     "save": "Uložit",
     "delete": "Smazat",
-    "close": "Zavřít"
+    "close": "Zavřít",
+    "saveFailed": "Uložení se nezdařilo. V telefonu možná není dost volného místa.",
+    "loadFailed": "Data se nepodařilo načíst. Nic nebylo smazáno.",
+    "retry": "Zkusit znovu",
+    "photoDenied": "Přístup k fotoaparátu nebo fotografiím je zamítnut. Lze jej povolit v nastavení telefonu."
   },
   "paywall": {
     "title": "TempoJump Pro",

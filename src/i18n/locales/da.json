@@ -3,7 +3,11 @@
     "cancel": "Annuller",
     "save": "Gem",
     "delete": "Slet",
-    "close": "Luk"
+    "close": "Luk",
+    "saveFailed": "Det kunne ikke gemmes. Der er måske ikke nok ledig plads på telefonen.",
+    "loadFailed": "Dataene kunne ikke læses. Intet er slettet.",
+    "retry": "Prøv igen",
+    "photoDenied": "Adgang til kamera eller fotos er afvist. Den kan tillades i telefonens indstillinger."
   },
   "paywall": {
     "title": "TempoJump Pro",

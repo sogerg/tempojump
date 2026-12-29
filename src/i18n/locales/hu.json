@@ -3,7 +3,11 @@
     "cancel": "Mégse",
     "save": "Mentés",
     "delete": "Törlés",
-    "close": "Bezárás"
+    "close": "Bezárás",
+    "saveFailed": "A mentés nem sikerült. Lehet, hogy kevés a szabad hely a telefonon.",
+    "loadFailed": "Az adatokat nem sikerült beolvasni. Semmi sem törlődött.",
+    "retry": "Újra",
+    "photoDenied": "A kamerához vagy a fotókhoz való hozzáférés le van tiltva. A telefon beállításaiban engedélyezhető."
   },
   "paywall": {
     "title": "TempoJump Pro",

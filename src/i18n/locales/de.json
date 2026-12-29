@@ -3,7 +3,11 @@
     "cancel": "Abbrechen",
     "save": "Speichern",
     "delete": "Löschen",
-    "close": "Schließen"
+    "close": "Schließen",
+    "saveFailed": "Speichern fehlgeschlagen. Möglicherweise reicht der freie Speicherplatz nicht aus.",
+    "loadFailed": "Die Daten konnten nicht gelesen werden. Es wurde nichts gelöscht.",
+    "retry": "Erneut versuchen",
+    "photoDenied": "Der Zugriff auf Kamera oder Fotos ist verweigert. Er lässt sich in den Einstellungen des Telefons erlauben."
   },
   "paywall": {
     "title": "TempoJump Pro",

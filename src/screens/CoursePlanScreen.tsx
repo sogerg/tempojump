@@ -86,7 +86,10 @@ export function CoursePlanScreen() {
       source === 'camera'
         ? await ImagePicker.requestCameraPermissionsAsync()
         : await ImagePicker.requestMediaLibraryPermissionsAsync();
-    if (!permission.granted) return;
+    if (!permission.granted) {
+      Alert.alert(t('common.photoDenied'));
+      return;
+    }
 
     const result =
       source === 'camera'
@@ -114,8 +117,8 @@ export function CoursePlanScreen() {
       } else {
         setMarkers([]);
       }
-    } catch (error) {
-      Alert.alert(t('coursePlan.shareErrorTitle'), String(error));
+    } catch {
+      Alert.alert(t('common.saveFailed'));
     }
   };
 

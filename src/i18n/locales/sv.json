@@ -3,7 +3,11 @@
     "cancel": "Avbryt",
     "save": "Spara",
     "delete": "Ta bort",
-    "close": "Stäng"
+    "close": "Stäng",
+    "saveFailed": "Det gick inte att spara. Det kan saknas ledigt utrymme på telefonen.",
+    "loadFailed": "Uppgifterna kunde inte läsas. Inget har raderats.",
+    "retry": "Försök igen",
+    "photoDenied": "Åtkomst till kameran eller bilderna nekas. Den kan tillåtas i telefonens inställningar."
   },
   "paywall": {
     "title": "TempoJump Pro",

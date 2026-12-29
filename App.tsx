@@ -14,6 +14,7 @@ import { SettingsProvider, useSettings } from './src/context/SettingsContext';
 import { HorseProvider } from './src/context/HorseContext';
 import { SubscriptionProvider, useSubscription } from './src/context/SubscriptionContext';
 import { TrialProvider, useTrial } from './src/context/TrialContext';
+import { GardeStockage } from './src/components/GardeStockage';
 import { TrialBanner } from './src/components/TrialBanner';
 import { RootNavigator } from './src/navigation/RootNavigator';
 import { trackFirstLaunch } from './src/lib/rating';
@@ -54,6 +55,7 @@ function AppContent() {
     trackFirstLaunch();
   }, []);
   return (
+    <GardeStockage>
     <HorseProvider>
       <SubscriptionProvider>
         <TrialProvider>
@@ -65,16 +67,18 @@ function AppContent() {
       <StatusBar style={isDarkMode ? 'light' : 'dark'} hidden />
       <NavigationBar hidden />
     </HorseProvider>
+    </GardeStockage>
   );
 }
 
 export default function App() {
-  const [fontsLoaded] = useFonts({
+  const [fontsLoaded, fontsError] = useFonts({
     PlayfairDisplay_700Bold,
     PlayfairDisplay_600SemiBold,
   });
 
-  if (!fontsLoaded) {
+  // Police illisible : l'app s'ouvre avec celle du téléphone, jamais sur une page vide.
+  if (!fontsLoaded && !fontsError) {
     return <View style={{ flex: 1, backgroundColor: '#FBF8F2' }} />;
   }
 

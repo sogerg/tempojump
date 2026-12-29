@@ -3,7 +3,11 @@
     "cancel": "取消",
     "save": "保存",
     "delete": "删除",
-    "close": "关闭"
+    "close": "关闭",
+    "saveFailed": "保存失败。手机的可用空间可能不足。",
+    "loadFailed": "无法读取数据。数据未被删除。",
+    "retry": "重试",
+    "photoDenied": "相机或照片访问被拒绝。可在手机设置中允许访问。"
   },
   "paywall": {
     "title": "TempoJump Pro",

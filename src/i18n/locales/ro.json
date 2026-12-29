@@ -3,7 +3,11 @@
     "cancel": "Anulează",
     "save": "Salvează",
     "delete": "Șterge",
-    "close": "Închide"
+    "close": "Închide",
+    "saveFailed": "Salvarea nu a reușit. Este posibil ca spațiul liber din telefon să nu fie suficient.",
+    "loadFailed": "Datele nu au putut fi citite. Nimic nu a fost șters.",
+    "retry": "Încearcă din nou",
+    "photoDenied": "Accesul la cameră sau la fotografii este refuzat. Poate fi permis din setările telefonului."
   },
   "paywall": {
     "title": "TempoJump Pro",

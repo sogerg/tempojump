@@ -3,7 +3,11 @@
     "cancel": "Hủy",
     "save": "Lưu",
     "delete": "Xóa",
-    "close": "Đóng"
+    "close": "Đóng",
+    "saveFailed": "Lưu không thành công. Có thể điện thoại không còn đủ dung lượng trống.",
+    "loadFailed": "Không đọc được dữ liệu. Không có gì bị xóa.",
+    "retry": "Thử lại",
+    "photoDenied": "Quyền truy cập máy ảnh hoặc ảnh bị từ chối. Có thể cho phép trong phần cài đặt của điện thoại."
   },
   "paywall": {
     "title": "TempoJump Pro",

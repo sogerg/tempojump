@@ -3,7 +3,11 @@
     "cancel": "Annuleren",
     "save": "Opslaan",
     "delete": "Verwijderen",
-    "close": "Sluiten"
+    "close": "Sluiten",
+    "saveFailed": "Opslaan is mislukt. Mogelijk is er te weinig vrije ruimte op de telefoon.",
+    "loadFailed": "De gegevens konden niet worden gelezen. Er is niets gewist.",
+    "retry": "Opnieuw proberen",
+    "photoDenied": "De toegang tot camera of foto's is geweigerd. Dit is toe te staan in de instellingen van de telefoon."
   },
   "paywall": {
     "title": "TempoJump Pro",
