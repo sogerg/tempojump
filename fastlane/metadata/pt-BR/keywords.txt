@@ -1,0 +1,1 @@
+passadas,calculadora,obstáculos,reconhecimento,percurso,pista,galope,equitação,cavaleiro,pônei,prova

@@ -47,6 +47,8 @@ const VARIANTES = {
   'en-AU': ['en-AU', 'en-AU', 'en'],
   'es-MX': ['es-419', 'es-MX', 'es'],
   'fr-CA': ['fr-CA', 'fr-CA', 'fr'],
+  // Brésil : paragraphes d'essai et de résiliation propres (« assinar », « no app »), donc non comparés.
+  'pt-BR': ['pt-BR', 'pt-BR', 'pt', { paragraphesPropres: true }],
 };
 for (const [code, [play, apple]] of Object.entries(VARIANTES)) LOCALE_MAP[code] = [play, apple];
 
@@ -141,9 +143,11 @@ function controlerVariante(code, content, mereContent) {
   const paras = (s) => s.split(/\r?\n\s*\r?\n/);
   const pv = paras(v.full);
   const pm = paras(m.full);
-  if (pv[1] !== pm[1]) pb.push('paragraphe IMPORTANT (essai) différent de la langue mère');
-  if (pv[pv.length - 1] !== pm[pm.length - 1]) pb.push('paragraphe de résiliation différent de la langue mère');
-  if (v.trial !== m.trial || v.sub !== m.sub) pb.push('sections Android différentes de la langue mère');
+  const propres = VARIANTES[code][3]?.paragraphesPropres;
+  if (propres && !(pv[1].startsWith('IMPORTANTE') && /30 dias/.test(pv[1]) && /assinatura/.test(pv[pv.length - 1]))) pb.push('paragraphe IMPORTANT ou de résiliation absent');
+  if (!propres && pv[1] !== pm[1]) pb.push('paragraphe IMPORTANT (essai) différent de la langue mère');
+  if (!propres && pv[pv.length - 1] !== pm[pm.length - 1]) pb.push('paragraphe de résiliation différent de la langue mère');
+  if (!propres && (v.trial !== m.trial || v.sub !== m.sub)) pb.push('sections Android différentes de la langue mère');
   if (/,\s/.test(v.keywords)) pb.push('espace après une virgule dans les mots-clés');
   const kws = v.keywords.split(',');
   if (new Set(kws).size !== kws.length) pb.push('mot-clé en double');
@@ -188,6 +192,7 @@ const LIBELLES_LIENS = {
   es: ['Términos de uso (EULA)', 'Política de privacidad'],
   it: ["Termini d'uso (EULA)", 'Informativa sulla privacy'],
   pt: ['Termos de utilização (EULA)', 'Política de privacidade'],
+  'pt-BR': ['Termos de uso (EULA)', 'Política de privacidade'],
   nl: ['Gebruiksvoorwaarden (EULA)', 'Privacybeleid'],
   da: ['Brugsvilkår (EULA)', 'Privatlivspolitik'],
   no: ['Bruksvilkår (EULA)', 'Personvernerklæring'],
@@ -210,7 +215,7 @@ const LIBELLES_LIENS = {
 };
 function liensLegaux(lang, iosDir, mere) {
   const base = mere || lang;
-  const lib = LIBELLES_LIENS[base];
+  const lib = LIBELLES_LIENS[lang] || LIBELLES_LIENS[base];
   if (!lib) throw new Error(`${lang} : libellés EULA/confidentialité manquants`);
   const dirConf = mere ? path.join(FASTLANE_DIR, 'metadata', LOCALE_MAP[mere][1]) : iosDir;
   const conf = fs.readFileSync(path.join(dirConf, 'privacy_url.txt'), 'utf8').trim();

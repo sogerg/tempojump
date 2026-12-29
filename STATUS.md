@@ -1,5 +1,9 @@
 # Statut TempoJump
 
+## 29/12/2026 — fiche Brésil séparée (prochaine version)
+`doc/store_listings/pt-BR.md` : « TempoJump: Hipismo e Salto », vocabulaire brésilien (lances, celular). `pt.md` passe au portugais du Portugal.
+La locale pt-BR est à créer sur App Store Connect avec la prochaine version, captures comprises (reprises de pt).
+
 ## 29/12/2026 — Relecture « données jamais perdues » (`master`, sans build)
 
 La 1.1.1 en vente a ces défauts. Corrigés : lecture ratée = montures, séances et plans affichés vides, puis écrasés au premier
