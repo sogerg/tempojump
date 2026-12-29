@@ -2,12 +2,12 @@
 
 ## Screenshots Text (6 screenshots)
 
-1: Recunoaștere pe Jos cu Pedometrul
-2: Calculează Pașii de Galop Instant
-3: Pași Teoretici & Distanță Exactă
-4: Checklist Înainte de Concurs
-5: Desenează Planul Traseului
-6: Jurnal de Antrenament & Video
+1: Recunoaștere cu pedometrul
+2: Calculează fuleele instant
+3: Fulee și distanțe exacte
+4: Listă înainte de concurs
+5: Desenează schița parcursului
+6: Jurnal de antrenament și video
 
 ## App Name (30 char max)
 

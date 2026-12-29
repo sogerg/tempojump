@@ -4,12 +4,12 @@
 
 ## Screenshots Text (6 screenshots)
 
-1: Đi Bộ Khảo Sát Chướng Ngại Vật
-2: Tính Sải Bước Ngay Lập Tức
-3: Sải Bước Lý Thuyết & Khoảng Cách Chính Xác
-4: Danh Sách Kiểm Tra Trước Thi Đấu
-5: Vẽ Sơ Đồ Đường Đua
-6: Nhật Ký Tập Luyện & Video
+1: Đi bộ khảo sát lộ trình
+2: Tính sải phi ngay lập tức
+3: Sải phi và khoảng cách
+4: Kiểm tra trước thi đấu
+5: Vẽ sơ đồ lộ trình
+6: Nhật ký tập luyện và video
 
 ## App Name (30 char max)
 

@@ -2,12 +2,12 @@
 
 ## Screenshots Text (6 screenshots)
 
-1: Prohlídka Parkuru s Krokoměrem
-2: Spočítej Cvalové Kroky Okamžitě
-3: Teoretické Kroky a Přesná Vzdálenost
-4: Tvůj Checklist Před Parkurem
-5: Nakresli Plán Trasy
-6: Tréninkový Deník a Videa
+1: Prohlídka parkuru s krokoměrem
+2: Cvalové skoky okamžitě
+3: Cvalové skoky a vzdálenosti
+4: Tvůj checklist před parkurem
+5: Nakresli plán parkuru
+6: Tréninkový deník a videa
 
 ## App Name (30 char max)
 

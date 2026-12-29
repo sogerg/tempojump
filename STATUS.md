@@ -4,6 +4,10 @@
 `doc/store_listings/pt-BR.md` : « TempoJump: Hipismo e Salto », vocabulaire brésilien (lances, celular). `pt.md` passe au portugais du Portugal.
 La locale pt-BR est à créer sur App Store Connect avec la prochaine version, captures comprises (reprises de pt).
 
+Titres de captures refaits dans les 26 fiches (31 signes au plus, vocabulaire de l'app : « foulées » était traduit par « pas » dans
+plusieurs langues) ; `captures-canva.csv` régénéré : **images à refaire avec ces titres** pour la prochaine version, pt-BR en plus.
+Polonais dans l'app : « foule » (le mot des cavaliers) remplace « cwał » (l'allure) ; vietnamien : un seul mot, « sải phi ».
+
 ## 29/12/2026 — Relecture « données jamais perdues » (`master`, sans build)
 
 La 1.1.1 en vente a ces défauts. Corrigés : lecture ratée = montures, séances et plans affichés vides, puis écrasés au premier

@@ -2,12 +2,12 @@
 
 ## Screenshots Text (6 screenshots)
 
-1: Parcoursbegehung mit Schrittzähler
-2: Galoppsprünge Sofort Berechnen
-3: Theoretische Sprünge & Exakte Distanz
-4: Deine Checkliste vor dem Turnier
+1: Parcours mit Schrittzähler
+2: Galoppsprünge sofort berechnen
+3: Galoppsprünge und Distanzen
+4: Checkliste vor dem Turnier
 5: Zeichne deinen Parcoursplan
-6: Trainingstagebuch & Ritt-Videos
+6: Trainingstagebuch und Videos
 
 ## App Name (30 char max)
 

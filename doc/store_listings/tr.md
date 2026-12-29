@@ -2,12 +2,12 @@
 
 ## Screenshots Text (6 screenshots)
 
-1: Engelleri Adımsayarla Yürü
-2: Dörtnal Adımını Anında Hesapla
-3: Teorik Adımlar & Kesin Mesafe
-4: Yarış Öncesi Kontrol Listen
-5: Parkur Planını Çiz
-6: Antrenman Günlüğü & Videolar
+1: Parkuru adımsayarla yürü
+2: Fuleleri anında hesapla
+3: Fuleler ve kesin mesafeler
+4: Yarış öncesi kontrol listen
+5: Parkur krokini çiz
+6: Antrenman günlüğü ve videolar
 
 ## App Name (30 char max)
 

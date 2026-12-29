@@ -4,12 +4,12 @@ Nota: português europeu; o Brasil tem a sua ficha (pt-BR.md) desde 29/12/2026. 
 
 ## Screenshots Text (6 screenshots)
 
-1: Reconhecimento a Pé com Pedômetro
-2: Calcule suas Passadas na Hora
-3: Passadas Teóricas e Distância Exata
-4: Sua Checklist Antes da Prova
-5: Desenhe seu Plano de Pista
-6: Diário de Treino e Vídeos
+1: Reconhecimento com pedómetro
+2: Calcula as passadas na hora
+3: Passadas e distâncias exatas
+4: A tua lista antes da prova
+5: Desenha o teu percurso
+6: Diário de treino e vídeos
 
 ## App Name (30 char max)
 

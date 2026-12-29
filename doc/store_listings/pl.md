@@ -2,12 +2,12 @@
 
 ## Screenshots Text (6 screenshots)
 
-1: Oglądanie Parkuru z Krokomierzem
-2: Oblicz Krok Galopu Natychmiast
-3: Teoretyczne Kroki i Dokładny Dystans
-4: Twoja Checklista Przed Zawodami
-5: Narysuj Plan Trasy
-6: Dziennik Treningowy i Wideo
+1: Obejdź parkur z krokomierzem
+2: Oblicz foule natychmiast
+3: Foule i dokładne odległości
+4: Lista kontrolna przed zawodami
+5: Narysuj plan parkuru
+6: Dziennik treningowy i wideo
 
 ## App Name (30 char max)
 

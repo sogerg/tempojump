@@ -2,12 +2,12 @@
 
 ## Screenshots Text (6 screenshots)
 
-1: Bangång med Stegräknare
-2: Räkna ut Galoppsteg Direkt
-3: Teoretiska Steg & Exakt Avstånd
-4: Din Checklista Före Tävlingen
-5: Rita din Banplan
-6: Träningsdagbok & Videor
+1: Bangång med stegräknare
+2: Räkna ut galoppsprång direkt
+3: Galoppsprång och avstånd
+4: Din checklista före tävlingen
+5: Rita din banplan
+6: Träningsdagbok och videor
 
 ## App Name (30 char max)
 

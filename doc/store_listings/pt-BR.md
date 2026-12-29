@@ -5,12 +5,12 @@ Paragraphes d'essai et de résiliation propres au Brésil (assinar, no app), mê
 
 ## Screenshots Text (6 screenshots)
 
-1: Reconhecimento a Pé com Pedômetro
-2: Calcule suas Passadas na Hora
-3: Passadas Teóricas e Distância Exata
-4: Sua Checklist Antes da Prova
-5: Desenhe seu Plano de Pista
-6: Diário de Treino e Vídeos
+1: Reconhecimento com pedômetro
+2: Calcule as passadas na hora
+3: Passadas e distâncias exatas
+4: Sua lista antes da prova
+5: Desenhe seu percurso
+6: Diário de treino e vídeos
 
 ## App Name (30 char max)
 

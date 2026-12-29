@@ -1,6 +1,6 @@
 // Génère doc/store_listings/captures-canva.csv pour « Créer en masse » de Canva (docs/procedure/canva-screenshots.md) :
 // lang_code,lang_name,screenshot1..screenshotN, BOM UTF-8, titres extraits des doc/store_listings/<langue>.md
-// (section « Screenshots Text »), jamais recopiés à la main. Les 25 langues de l'app ; les variantes
+// (section « Screenshots Text »), jamais recopiés à la main. Les 25 langues de l'app et le portugais du Brésil ; les variantes
 // régionales (en-GB, en-AU, es-MX, fr-CA) gardent les captures de leur langue mère.
 const fs = require('fs');
 const path = require('path');
@@ -11,7 +11,7 @@ const N = 6;
 const LANGUES = [
   ['en', 'English'], ['ar', 'Arabic'], ['cs', 'Czech'], ['da', 'Danish'], ['de', 'German'], ['el', 'Greek'],
   ['es', 'Spanish'], ['fi', 'Finnish'], ['fr', 'French'], ['hi', 'Hindi'], ['hu', 'Hungarian'], ['it', 'Italian'],
-  ['ja', 'Japanese'], ['ko', 'Korean'], ['nl', 'Dutch'], ['no', 'Norwegian'], ['pl', 'Polish'], ['pt', 'Portuguese'],
+  ['ja', 'Japanese'], ['ko', 'Korean'], ['nl', 'Dutch'], ['no', 'Norwegian'], ['pl', 'Polish'], ['pt', 'Portuguese (Portugal)'], ['pt-BR', 'Portuguese (Brazil)'],
   ['ro', 'Romanian'], ['ru', 'Russian'], ['sv', 'Swedish'], ['th', 'Thai'], ['tr', 'Turkish'], ['vi', 'Vietnamese'],
   ['zh', 'Chinese (Simplified)'],
 ];

@@ -2,12 +2,12 @@
 
 ## Screenshots Text (6 screenshots)
 
-1: Radankävely Askelmittarilla
-2: Laske Laukka-askeleet Heti
-3: Teoreettiset Askeleet & Tarkka Etäisyys
-4: Tarkistuslista Ennen Kilpailua
-5: Piirrä Ratasuunnitelmasi
-6: Harjoituspäiväkirja & Videot
+1: Radankävely askelmittarilla
+2: Laske laukka-askeleet heti
+3: Laukka-askeleet ja välit
+4: Lista ennen kilpailua
+5: Piirrä ratasuunnitelma
+6: Harjoituspäiväkirja ja videot
 
 ## App Name (30 char max)
 

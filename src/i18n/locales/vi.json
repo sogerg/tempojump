@@ -149,8 +149,8 @@
     "subtitle": "Bố trí các đường sào mặt đất (ground poles) hoặc rào cavaletti: khoảng cách chuẩn xác cho từng số sải phi.",
     "heightLabel": "Chiều cao sào/cavaletti",
     "tableTitle": "Sơ đồ sải phi",
-    "strideCount_one": "{{count}} sải bước",
-    "strideCount_other": "{{count}} sải bước"
+    "strideCount_one": "{{count}} sải phi",
+    "strideCount_other": "{{count}} sải phi"
   },
   "metronome": {
     "title": "Máy đếm nhịp nước đại",

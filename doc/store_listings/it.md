@@ -2,12 +2,12 @@
 
 ## Screenshots Text (6 screenshots)
 
-1: Ricognizione a Piedi col Contapassi
-2: Calcola le tue Falcate all'Istante
-3: Falcate Teoriche e Distanza Esatta
-4: La tua Checklist Prima del Concorso
-5: Disegna il tuo Piano di Percorso
-6: Diario di Allenamento e Video
+1: Ricognizione con contapassi
+2: Calcola subito le falcate
+3: Falcate e distanze esatte
+4: Checklist prima del concorso
+5: Disegna il tuo percorso
+6: Diario di allenamento e video
 
 ## App Name (30 char max)
 

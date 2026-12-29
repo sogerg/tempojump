@@ -2,12 +2,12 @@
 
 ## Screenshots Text (6 screenshots)
 
-1: Parcours Verkennen met Stappenteller
-2: Bereken je Galopsprongen Direct
-3: Theoretische Sprongen & Exacte Afstand
-4: Jouw Checklist Voor de Wedstrijd
-5: Teken je Parcoursplan
-6: Trainingslogboek & Video's
+1: Parcours met stappenteller
+2: Bereken galopsprongen direct
+3: Galopsprongen en afstanden
+4: Checklist voor de wedstrijd
+5: Teken je parcoursplan
+6: Trainingslogboek en video's
 
 ## App Name (30 char max)
 

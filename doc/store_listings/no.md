@@ -2,12 +2,12 @@
 
 ## Screenshots Text (6 screenshots)
 
-1: Banegåing med Skritteller
-2: Regn ut Galoppsprang Med Én Gang
-3: Teoretiske Sprang & Nøyaktig Avstand
-4: Sjekklisten Din Før Stevnet
-5: Tegn Baneplanen Din
-6: Treningsdagbok & Videoer
+1: Banegåing med skritteller
+2: Regn ut galoppsprang straks
+3: Galoppsprang og avstander
+4: Sjekklisten din før stevnet
+5: Tegn baneplanen din
+6: Treningsdagbok og videoer
 
 ## App Name (30 char max)
 

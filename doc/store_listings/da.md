@@ -2,12 +2,12 @@
 
 ## Screenshots Text (6 screenshots)
 
-1: Banegennemgang med Skridttæller
-2: Beregn Galopspring Med Det Samme
-3: Teoretiske Spring & Præcis Afstand
-4: Din Tjekliste Før Stævnet
-5: Tegn din Baneplan
-6: Træningsdagbog & Videoer
+1: Banegang med skridttæller
+2: Beregn galopspring straks
+3: Galopspring og afstande
+4: Din tjekliste før stævnet
+5: Tegn din baneplan
+6: Træningsdagbog og videoer
 
 ## App Name (30 char max)
 

@@ -2,9 +2,9 @@
 
 ## Screenshots Text (6 screenshots)
 
-1: Walk Your Round With a Pedometer
+1: Walk Your Course, Count Steps
 2: Calculate Strides Instantly
-3: Theoretical Strides & Exact Distance
+3: Strides & Exact Distances
 4: Your Pre-Show Checklist
 5: Draw Your Course Plan
 6: Training Log & Round Videos

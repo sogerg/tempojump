@@ -2,12 +2,12 @@
 
 ## Screenshots Text (6 screenshots)
 
-1: Reconocimiento a Pie con Podómetro
-2: Calcula tus Zancadas al Instante
-3: Zancadas Teóricas y Distancia Exacta
-4: Tu Checklist Antes del Concurso
-5: Dibuja tu Plano de Pista
-6: Diario de Entrenamiento y Vídeos
+1: Reconoce la pista con podómetro
+2: Calcula tus trancos al instante
+3: Trancos y distancias exactas
+4: Tu lista antes del concurso
+5: Dibuja tu plano de pista
+6: Diario de entreno y vídeos
 
 ## App Name (30 char max)
 

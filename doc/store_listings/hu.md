@@ -2,12 +2,12 @@
 
 ## Screenshots Text (6 screenshots)
 
-1: Pályabejárás Lépésszámlálóval
-2: Számítsd ki a Vágtalépéseket
-3: Elméleti Lépések & Pontos Távolság
-4: Ellenőrző Lista Verseny Előtt
-5: Rajzold meg a Pályatervet
-6: Edzésnapló & Videók
+1: Pályabejárás lépésszámlálóval
+2: Vágtaugrások azonnal
+3: Vágtaugrások, pontos távolság
+4: Ellenőrző lista verseny előtt
+5: Rajzold meg a pályatervet
+6: Edzésnapló és videók
 
 ## App Name (30 char max)
 

@@ -2,12 +2,12 @@
 
 ## Screenshots Text (6 screenshots)
 
-1: Reconnaissance à Pied au Podomètre
-2: Calcule tes Foulées Instantanément
-3: Foulées Théoriques & Distance Exacte
-4: Ta Check-list Avant le Concours
-5: Dessine ton Plan de Parcours
-6: Carnet de Bord & Vidéos de Reprise
+1: Reconnais ton parcours à pied
+2: Calcule tes foulées aussitôt
+3: Foulées et distances exactes
+4: Ta check-list avant le concours
+5: Dessine ton plan de parcours
+6: Carnet de bord et vidéos
 
 ## App Name (30 char max)
 
