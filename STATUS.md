@@ -6,6 +6,8 @@
   jointe retirable ; icônes plus grandes.
 - Plans : enregistrés d'eux-mêmes (photo, tracé, repères, nom) ; un « Enregistrer » oublié perdait tout. Suppression d'un plan ajoutée.
   Nom proposé avec la date.
+- Arabe choisi DANS l'app (téléphone dans une autre langue) : textes traduits, page restée de gauche à droite. `src/lib/sens.ts` : le
+  sens suit la langue de l'app, l'affichage se relance seul. Vu dans les deux sens. Défaut présent dans la 1.1.1 en vente.
 - Onglet « Plus » : pastilles, titres et une ligne d'explication par outil. Vu : reco de trois obstacles → journal → plan → relancement.
 
 ## 29/12/2026 — fiche Brésil séparée (prochaine version)

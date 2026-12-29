@@ -4,6 +4,7 @@ import i18n from '../i18n';
 import { DEFAULT_LANGUAGE, SUPPORTED_LANGUAGE_CODES } from '../i18n/languages';
 import { darkColors, lightColors, ThemeColors } from '../constants/colors';
 import { detectDeviceUnitSystem, UnitSystem } from '../lib/units';
+import { appliquerSens } from '../lib/sens';
 import {
   loadDarkMode,
   loadLanguage,
@@ -46,6 +47,7 @@ export function SettingsProvider({ children }: { children: React.ReactNode }) {
         setLanguageState(storedLanguage);
         await i18n.changeLanguage(storedLanguage);
       }
+      void appliquerSens(i18n.language);
       if (storedUnitSystem) {
         setUnitSystemState(storedUnitSystem);
       }
@@ -60,6 +62,7 @@ export function SettingsProvider({ children }: { children: React.ReactNode }) {
     setLanguageState(code);
     await i18n.changeLanguage(code);
     await saveLanguage(code);
+    await appliquerSens(code, true);
   };
 
   const setUnitSystem = async (system: UnitSystem) => {
