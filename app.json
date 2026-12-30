@@ -92,10 +92,10 @@
         "hidden": true
       },
       "eas": {
-        "projectId": "2bcded99-f727-4fc0-9a2c-fc8c191b9430"
+        "projectId": "c3e8e08b-9ee6-4b41-8f46-a7b7461d8087"
       }
     },
-    "owner": "sogerg",
+    "owner": "sogergs-team",
     "locales": {
       "ar": "./locales/ar.json",
       "cs": "./locales/cs.json",
