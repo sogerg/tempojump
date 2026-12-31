@@ -20,6 +20,7 @@ import { Minus, Plus, Trash2, Undo2, X } from 'lucide-react-native';
 import { useSettings } from '../context/SettingsContext';
 import { DrawingPoint, DrawingStroke, StrideMarker } from '../types';
 import { fractionToPixel, getContainRect, pixelToFraction, Rect } from '../lib/imageGeometry';
+import { SELECTION_NATIVE, selectionAuFocus } from '../utils/selection';
 
 type DrawMode = 'draw' | 'mark';
 
@@ -388,7 +389,8 @@ export function CoursePlanEditorScreen({
                   value={String(markerNumber)}
                   onChangeText={(text) => setMarkerNumber(Math.max(0, Number(text.replace(/[^0-9]/g, '')) || 0))}
                   keyboardType="number-pad"
-                  selectTextOnFocus
+                  selectTextOnFocus={SELECTION_NATIVE}
+                  onFocus={(e) => selectionAuFocus(e, String(markerNumber))}
                 />
                 <TouchableOpacity
                   style={[styles.stepperButton, { borderColor: colors.border }]}
