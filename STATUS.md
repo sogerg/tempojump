@@ -291,3 +291,6 @@ version** (celle du build qui retire la chaîne Face ID) ; Android le jour où l
 - Rappels (mémoire `tempojump-mois-gratuit-sequence`) : retirer l'offre d'introduction Apple
   seulement après mise en ligne ; le jour où Play revient, relancer
   `node scripts/build-fastlane-metadata.js` puis vérifier la fiche Android avant tout envoi.
+
+## 31/12/2026 — PDF en arabe et en hébreu
+- 🐞 Une adresse, un téléphone ou une mesure en lettres latines s’emmêlait à l’impression (« rue des Lilas, 38000 Grenoble 12 », « C° 35 »). `ordreLatin` isole ces morceaux juste avant l’impression, seulement si la page va de droite à gauche. Reste : relancer les tests et regarder un PDF arabe avant le prochain build.

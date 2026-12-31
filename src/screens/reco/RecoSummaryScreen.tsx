@@ -27,6 +27,28 @@ import { isoler } from '../../lib/bidi';
 import { DEFAULT_WITHERS_HEIGHT } from '../../constants/horseDefaults';
 import { CoursePlan, Horse, JournalEntry } from '../../types';
 
+/**
+ * En arabe et en hébreu, une adresse ou une mesure écrite en lettres latines s'emmêlait à l'impression
+ * (« rue des Lilas, 38000 Grenoble 12 », « C° 35 »). Chaque morceau latin est isolé, de gauche à droite.
+ */
+function ordreLatin(html: string): string {
+  if (!/\bdir=["']?rtl/i.test(html.slice(0, 20000))) return html;
+  const isoler = (m: string): string => {
+    if (m[0] === "&") return m; // &nbsp; et autres entités, laissées telles quelles
+    let corps = m.replace(/(?:&[#\w]+;|[^0-9A-Za-zÀ-ɏ%°²³)€$;])+$/, "");
+    if (corps.endsWith(")") && corps.split(")").length > corps.split("(").length) corps = corps.slice(0, -1);
+    const mesure = /[A-Za-zÀ-ɏ]/.test(corps) && /[^A-Za-zÀ-ɏ\s]/.test(corps);
+    if (!mesure && !/\d\s\d|^[+\-−]\d/.test(corps)) return m; // un téléphone s'inverse aussi
+    return `\u2066${corps}\u2069${m.slice(corps.length)}`;
+  };
+  return html.split("<").map((bout, i) => {
+    if (/^(style|title|script)\b/i.test(bout)) return bout;
+    const debut = i ? bout.indexOf(">") + 1 : 0;
+    return bout.slice(0, debut) + bout.slice(debut)
+      .replace(/&[#\w]+;|(?:[+\-−]?\d|°?[A-Za-zÀ-ɏ])(?:&(?:amp|nbsp|quot|#39|#160);|[^&\u0590-\u08FF\u2066-\u2069])*/g, isoler);
+  }).join("<");
+}
+
 function generateId(): string {
   return `${Date.now()}-${Math.random().toString(36).slice(2, 9)}`;
 }
@@ -126,7 +148,7 @@ export function RecoSummaryScreen() {
   // ⚠️ S24 : contrôler le PDF par « Imprimer → Enregistrer au format PDF », jamais par la feuille de partage.
   const imprimer = async () => {
     try {
-      await Print.printAsync({ html: html(), margins: MARGES_PDF });
+      await Print.printAsync({ html: ordreLatin(html()), margins: MARGES_PDF });
     } catch {
       Alert.alert(t('reco.pdfError'));
     }
@@ -134,7 +156,7 @@ export function RecoSummaryScreen() {
 
   const partagerPdf = async () => {
     try {
-      const { uri } = await Print.printToFileAsync({ html: html(), width: 595, height: 842, margins: MARGES_PDF });
+      const { uri } = await Print.printToFileAsync({ html: ordreLatin(html()), width: 595, height: 842, margins: MARGES_PDF });
       if (await Sharing.isAvailableAsync()) {
         await Sharing.shareAsync(uri, { mimeType: 'application/pdf', UTI: 'com.adobe.pdf', dialogTitle: titre });
       }
