@@ -3,7 +3,7 @@
 const fs = require('fs');
 const T = {
   fr: ['Le clavier se ferme d’une touche et ne cache plus les champs de saisie.', 'PDF de reconnaissance plus lisible : couleurs et marges bien imprimées.', 'L’écran d’abonnement s’ouvre quand tu veux, en touchant le bandeau du haut.'],
-  en: ['The keyboard closes with one tap and no longer hides the fields you fill in.', 'Clearer course walk PDF: colours and margins print properly.', 'Open the subscription screen whenever you like by tapping the bar at the top.'],
+  en: ['The keyboard closes with one tap and no longer hides the fields you fill in.', 'Clearer course walk PDF: colors and margins print properly.', 'Open the subscription screen whenever you like by tapping the bar at the top.'],
   de: ['Die Tastatur schließt mit einem Tipp und verdeckt keine Eingabefelder mehr.', 'Besser lesbares PDF der Parcoursbegehung: Farben und Ränder werden richtig gedruckt.', 'Der Abo-Bildschirm öffnet sich jederzeit mit einem Tipp auf die Leiste oben.'],
   es: ['El teclado se cierra con un toque y ya no tapa los campos.', 'PDF del reconocimiento más claro: colores y márgenes bien impresos.', 'La pantalla de suscripción se abre cuando quieras tocando la barra superior.'],
   it: ['La tastiera si chiude con un tocco e non copre più i campi.', 'PDF della ricognizione più leggibile: colori e margini stampati bene.', 'La schermata di abbonamento si apre quando vuoi toccando la barra in alto.'],
