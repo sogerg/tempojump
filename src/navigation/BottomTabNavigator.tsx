@@ -1,5 +1,5 @@
 import React from 'react';
-import { Image, StyleSheet, TouchableOpacity } from 'react-native';
+import { Image, StyleSheet, Text, TouchableOpacity } from 'react-native';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { useNavigation } from '@react-navigation/native';
 import { useTranslation } from 'react-i18next';
@@ -30,6 +30,15 @@ const TAB_ICONS: Record<string, React.ComponentType<{ size?: number; color?: str
   Plus: Ellipsis,
 };
 
+/** Libellé d'onglet : la police se réduit au lieu de couper le mot (grande police, langues longues). */
+function LibelleOnglet({ color, texte }: { color: string; texte: string }) {
+  return (
+    <Text numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.65} maxFontSizeMultiplier={1.3} style={[styles.libelle, { color }]}>
+      {texte}
+    </Text>
+  );
+}
+
 export function BottomTabNavigator() {
   const { t } = useTranslation();
   const { colors } = useSettings();
@@ -47,6 +56,7 @@ export function BottomTabNavigator() {
         headerShown: true,
         headerRight,
         headerStatusBarHeight: 14,
+        tabBarLabel: ({ color, children }) => <LibelleOnglet color={color as string} texte={children} />,
         tabBarActiveTintColor: colors.iconGoldActive,
         tabBarInactiveTintColor: colors.ongletInactif,
         tabBarStyle: { backgroundColor: colors.barBackground, borderTopColor: colors.border },
@@ -60,7 +70,7 @@ export function BottomTabNavigator() {
     >
       <Tab.Screen
         name="Convertisseur"
-        options={{ tabBarLabel: t('nav.converter'), title: t('converter.headerTitle') }}
+        options={{ tabBarLabel: ({ color }) => <LibelleOnglet color={color as string} texte={t('nav.converter')} />, tabBarAccessibilityLabel: t('nav.converter'), title: t('converter.headerTitle') }}
         component={ConverterScreen}
       />
       <Tab.Screen name="Checklist" options={{ title: t('nav.checklist') }} component={ChecklistScreen} />
@@ -73,6 +83,13 @@ export function BottomTabNavigator() {
 const styles = StyleSheet.create({
   settingsButton: {
     marginRight: 16,
+  },
+  libelle: {
+    fontSize: 11,
+    fontWeight: '500',
+    textAlign: 'center',
+    alignSelf: 'stretch',
+    paddingHorizontal: 1,
   },
   tabIcon: {
     marginBottom: -2,
